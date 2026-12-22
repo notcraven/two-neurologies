@@ -1,0 +1,61 @@
+time: About 35 to 50 minutes
+updated: 2026-12-22
+goals:
+  - Describe how autistic trust and attachment tend to form.
+  - Recognize autistic patterns that can be mistaken for anxious or avoidant attachment.
+  - Name a cycle between you and one way to interrupt it.
+lessons:
+  - slug: lesson-1
+    title: How autistic trust forms
+    summary: Where attachment ideas come from, trust through pattern, and monotropism.
+    pause: What does the other person do reliably that matters to you?
+  - slug: lesson-2
+    title: What gets mistaken for avoidance
+    summary: Look-alike patterns, rejection nobody meant, anxious attachment, and ADHD.
+    pause: When one of you pulls back and the other reaches, what usually happens next?
+  - slug: lesson-3
+    title: Attachment, from both sides
+    summary: The inside and outside experience, other configurations, and C. and H.
+    pause: Has either of you been given an attachment label? Does it still fit?
+  - slug: lesson-4
+    title: Building predictable connection
+    summary: What each of you can try, and tools for both.
+    pause: What regular moment of connection could the two of you count on?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Trust
+      items:
+        - Trusts slowly, and deeply once trust is there
+        - Is shaken by a broken promise more than others expect
+        - Feels closest during quiet time side by side
+        - Feels closest after a long emotional conversation
+    - title: Reaching and pulling back
+      items:
+        - Needs time alone when upset
+        - Needs reassurance when the other person goes quiet
+        - Has felt rejected without knowing why
+        - Has been called avoidant
+    - title: Other pieces
+      items:
+        - Is ADHD, or thinks they might be
+        - Feels rejection or criticism very intensely
+        - Has felt anxious in other relationships too
+        - Has made a partner part of their deepest interests
+takeaways:
+  - Autistic attachment is real, and often forms through pattern and consistency.
+  - Autistic patterns can look anxious or avoidant for different reasons.
+  - Communication gaps can make both of you feel rejected when nobody meant it.
+  - Predictable connection and clear return times help both of you.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - How did trust form between the two of you?
+    - What cycle do you get stuck in, and what tends to start it?
+    - What would help you feel steadier in the relationship?
+talk:
+  question: When one of us pulls back, what would help the other feel okay?
+  note: Be specific. A time, a phrase, or a text is easier to keep than a feeling.
+closing: |
+  Next, [Module 10](../10/index.html) is about solitude: why many autistic people need time alone, and how to build it into a shared life.

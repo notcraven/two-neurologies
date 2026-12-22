@@ -24,9 +24,9 @@ parts:
     title: Love and Attachment
     blurb: How autistic people show love, how attachment forms, and why time alone keeps the relationship going.
     modules:
-      - {number: 8, title: First Language, subtitle: "Love as attention, loyalty, care, and consistency", live: false}
-      - {number: 9, title: How Attachment Forms, subtitle: "Trust built through pattern, and what gets mistaken for avoidance", live: false}
-      - {number: 10, title: The Necessary Room, subtitle: "Solitude as maintenance, and how to build it into a shared life", live: false}
+      - {number: 8, title: First Language, subtitle: "Love as attention, loyalty, care, and consistency", live: true}
+      - {number: 9, title: How Attachment Forms, subtitle: "Trust built through pattern, and what gets mistaken for avoidance", live: true}
+      - {number: 10, title: The Necessary Room, subtitle: "Solitude as maintenance, and how to build it into a shared life", live: true}
   - number: 4
     title: Daily Life Together
     blurb: Routine, sensory space, conflict, and the different scales you each use for how bad something is.

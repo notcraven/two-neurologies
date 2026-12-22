@@ -1,0 +1,61 @@
+time: About 30 to 45 minutes
+updated: 2026-12-22
+goals:
+  - Explain why solitude works like maintenance for many autistic people.
+  - Tell chosen solitude apart from shutdown.
+  - Agree on a signal for time alone.
+lessons:
+  - slug: lesson-1
+    title: What solitude does
+    summary: Solitude as maintenance, what happens without it, and how it looks from outside.
+    pause: When one of you takes time alone, what does the other one feel?
+  - slug: lesson-2
+    title: Asking in time
+    summary: The signal problem, chosen solitude and shutdown, and closeness after.
+    pause: How do you know when you, or the other person, need time alone?
+  - slug: lesson-3
+    title: The closed door
+    summary: The inside and outside experience, and G. and W.
+    pause: What would make time alone feel safe for both of you?
+  - slug: lesson-4
+    title: Making room
+    summary: What each of you can try, tools for both, and Our signals.
+    pause: What signal could the two of you use for “I need time alone, and I’ll be back”?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Needing time alone
+      items:
+        - Needs time alone after work or social events
+        - Doesn’t notice the need until it’s urgent
+        - Feels guilty asking for time alone
+        - Feels closer to a partner after time alone
+    - title: When it isn’t met
+      items:
+        - Gets irritable or loses words when overloaded
+        - Has gone into shutdown after too long without a break
+        - Has pushed past their limits to avoid hurting a partner
+        - Needs more time alone since getting sick or hurt
+    - title: The other side
+      items:
+        - Has felt shut out when a partner closed the door
+        - Has made other plans to avoid feeling rejected
+        - Has wanted to connect right after work
+        - Feels better when they know when a partner will be back
+takeaways:
+  - For many autistic people, solitude is maintenance, as necessary as sleep.
+  - Asking early and giving a return time keeps solitude from reading as rejection.
+  - Chosen solitude prevents shutdown.
+  - A shared signal and a predictable schedule help both of you.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - How much time alone do you need, and when?
+    - How does it feel when the other person takes time alone?
+    - What would you like to change about how solitude works in your home?
+talk:
+  question: What signal could we use for “I need time alone, and I’ll be back”?
+  note: Choose one together and try it for two weeks. You can save it in Our signals in Lesson 4.
+closing: |
+  That’s the end of Part 3. Part 4, coming next, turns to daily life together: routine, sensory life, conflict, and urgency.

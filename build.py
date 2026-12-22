@@ -43,7 +43,7 @@ LOGS = {
     "reread": dict(title="Our reread planner", add="Add to the planner", where="modules/04/lesson-5.html",
                    intro="Add a moment you want to revisit together. Only the first box is needed.",
                    fields=[("a", "The moment or topic", "the New Year’s party, 2019"), ("b", "When we’ll talk about it", "Sunday, 9 to 10:30"), ("c", "What I want the other person to know", "")]),
-    "signals": dict(title="Our signals", add="Add this signal", where="modules/10/lesson-1.html",
+    "signals": dict(title="Our signals", add="Add this signal", where="modules/10/lesson-4.html",
                     intro="Save a signal you've agreed on, or one you'd like to suggest. Only the first box is needed.",
                     fields=[("a", "The signal", "a word, a text, an object on the table"), ("b", "What it means", ""), ("c", "What I'd like the other person to do", "")]),
 }
