@@ -1,49 +1,44 @@
-# Curriculum map. One entry per module; "live: true" once the module folder is built.
+# Course map. "live: true" once a module folder is built.
 site:
   title: Two Neurologies
-  subtitle: Autistic clients and the relationships around them
+  subtitle: A course for autistic and allistic partners
   author: Cort Craven
   year: 2026
-
 parts:
   - number: 1
-    title: Foundation
-    blurb: What autism is, the norm therapy was built on, where the diagnosis came from, and how adults come to know they're autistic.
+    title: Foundations
+    blurb: What autism is, the norm everyone was taught to measure against, where the diagnosis came from, and what happens when one of you finds a new word for yourself.
     modules:
-      - {number: 1, title: Different Architecture, subtitle: "Autism as a different architecture, and what that means for the work", live: false}
-      - {number: 2, title: The Allistic Default, subtitle: "Naming the norm that therapy was built on", live: false}
-      - {number: 3, title: How We Got Here, subtitle: "The history clients carry into the room", live: false}
-      - {number: 4, title: Recognition, subtitle: "Late identification, self-identification, and the relationship that came before", live: false}
+      - {number: 1, title: Two Neurologies, subtitle: "Two valid ways a brain can be built, and why neither of you is the problem", live: true}
+      - {number: 2, title: The Allistic Default, subtitle: "The norm nobody named, and what it does in your relationship", live: false}
+      - {number: 3, title: How We Got Here, subtitle: "Where the ideas you both carry about autism came from", live: false}
+      - {number: 4, title: Recognition, subtitle: "Late identification, self-identification, and rereading your history together", live: false}
   - number: 2
     title: Communication
-    blurb: The frameworks each neurotype communicates in, the gap between feeling and saying, and the cost of translating yourself all day.
+    blurb: Why the same words land differently, the gap between feeling and saying, and the cost of translating yourself all day.
     modules:
-      - {number: 5, title: Different Signal, subtitle: "Literal, contextual, and the double empathy problem in practice", live: false}
-      - {number: 6, title: The Unsent Message, subtitle: "Alexithymia, interoception, and love that doesn't come out as words", live: false}
+      - {number: 5, title: Different Signal, subtitle: "Literal and layered meaning, and the double empathy problem at home", live: false}
+      - {number: 6, title: The Unsent Message, subtitle: "Alexithymia, and love that doesn't come out as words", live: false}
       - {number: 7, title: Masking as Translation, subtitle: "The cost of being legible, and what happens when the mask comes off at home", live: false}
   - number: 3
     title: Love and Attachment
-    blurb: How autistic clients show love, form attachment, and need solitude, plus friendship and family.
+    blurb: How autistic people show love, how attachment forms, and why time alone keeps the relationship going.
     modules:
-      - {number: 8, title: First Language, subtitle: "How autistic clients show love, and how to help others read it", live: false}
-      - {number: 9, title: How Attachment Forms, subtitle: "Attachment theory, autistic pathways, and the “avoidant” label", live: false}
-      - {number: 10, title: The Necessary Room, subtitle: "Solitude as maintenance, and shutdown when it comes too late", live: false}
-      - {number: 11, title: Friendship, subtitle: "Making, keeping, and losing friends as an autistic adult", live: false}
-      - {number: 12, title: Family, subtitle: "Parents, siblings, and autistic adults as parents", live: false}
+      - {number: 8, title: First Language, subtitle: "Love as attention, loyalty, care, and consistency", live: false}
+      - {number: 9, title: How Attachment Forms, subtitle: "Trust built through pattern, and what gets mistaken for avoidance", live: false}
+      - {number: 10, title: The Necessary Room, subtitle: "Solitude as maintenance, and how to build it into a shared life", live: false}
   - number: 4
-    title: Relationship Dynamics
-    blurb: The daily friction points of shared life, from routine and sensory space to conflict and calibration, and then the workplace.
+    title: Daily Life Together
+    blurb: Routine, sensory space, conflict, and the different scales you each use for how bad something is.
     modules:
-      - {number: 13, title: Routine and Rupture, subtitle: "Predictability as architecture, and the spontaneity collision", live: false}
-      - {number: 14, title: Sensory Life Together, subtitle: "Shared space, touch, and sexual intimacy", live: false}
-      - {number: 15, title: Conflict Without a Common Script, subtitle: "Shutdown, meltdown, flooding, and repair that looks different", live: false}
-      - {number: 16, title: The Calibration Problem, subtitle: "Different scales for distress, urgency, and crisis", live: false}
-      - {number: 17, title: Work and Professional Relationships, subtitle: "Supervisors, coworkers, disclosure, and masking for a paycheck", live: false}
+      - {number: 11, title: Routine and Rupture, subtitle: "Why routine matters, and what to do when plans change", live: false}
+      - {number: 12, title: Sensory Life Together, subtitle: "Shared space, touch, and intimacy", live: false}
+      - {number: 13, title: Conflict Without a Common Script, subtitle: "Shutdown, meltdown, flooding, and repair that looks different", live: false}
+      - {number: 14, title: The Calibration Problem, subtitle: "Different scales for distress and urgency", live: false}
   - number: 5
-    title: Navigation
-    blurb: From understanding to action, including shared frameworks, the therapy relationship itself, endings, and relationships that work.
+    title: Building It Together
+    blurb: Making the unspoken explicit, knowing when it isn't working, and what a relationship across this difference looks like when it does.
     modules:
-      - {number: 18, title: Building a Shared Framework, subtitle: "Needs maps, signal systems, and renegotiation", live: false}
-      - {number: 19, title: The Therapy Relationship, subtitle: "Asymmetry as rest, trust that takes time, and rethinking termination", live: false}
-      - {number: 20, title: When It’s Not Working, subtitle: "Hard versus impossible, harm, and endings", live: false}
-      - {number: 21, title: What Good Looks Like, subtitle: "Portraits of relationships that work", live: false}
+      - {number: 15, title: Building a Shared Framework, subtitle: "Needs maps, signals, and checking in on purpose", live: false}
+      - {number: 16, title: When It's Not Working, subtitle: "Hard or impossible, harm, and endings", live: false}
+      - {number: 17, title: What Good Looks Like, subtitle: "Portraits of relationships that work", live: false}

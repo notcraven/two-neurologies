@@ -23,13 +23,10 @@
       <a href="{{ root }}index.html#curriculum">Part {{ m.part.number }}: {{ m.part.title }}</a> <span aria-hidden="true">›</span>
       {% if step.kind == 'overview' %}<span>Module {{ m.number }}</span>{% else %}<a href="index.html">Module {{ m.number }}</a> <span aria-hidden="true">›</span> <span>{{ step.title }}</span>{% endif %}
     </nav>
-    {% if data.legal %}
-    <p class="legal-note"><strong>I’m not a lawyer, and this isn’t legal advice.</strong> This module explains the rules in general terms as of {{ data.updated_text }}. For how they apply to your practice, talk with a licensed attorney.</p>
-    {% endif %}
     {% block main %}{% endblock %}
     <nav class="pager" aria-label="Module pages">
       {% if step.prev %}<a class="pager-prev" href="{{ step.prev.slug }}.html"><span class="pager-l">Previous</span>{{ step.prev.title }}</a>{% else %}<span></span>{% endif %}
-      {% if step.next %}<a class="pager-next" href="{{ step.next.slug }}.html"><span class="pager-l">Next</span>{{ step.next.title }}</a>{% endif %}
+      {% if step.next %}<a class="pager-next" href="{{ step.next.slug }}.html"><span class="pager-l">Next</span>{{ step.next.title }}</a>{% elif m.next_live %}<a class="pager-next" href="../{{ m.next_live.slug }}/index.html"><span class="pager-l">Next</span>Module {{ m.next_live.number }}: {{ m.next_live.title }}</a>{% else %}<a class="pager-next" href="../../my-map.html"><span class="pager-l">Next</span>Open my map</a>{% endif %}
     </nav>
   </main>
 </div>

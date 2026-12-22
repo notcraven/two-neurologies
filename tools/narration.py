@@ -1,6 +1,6 @@
 """Narration: tag every readable block on listenable pages, and name its audio file.
 
-build.py calls annotate() on lesson pages, module overviews, practice, check, and wrap-up pages, and text pages. Each readable block
+build.py calls annotate() on lesson pages and module overviews. Each readable block
 (heading, paragraph, list item, table cell, callout title, lesson card text) gets
 data-tts="<id>", where <id> is a hash of the voice and the exact text to speak.
 The audio for that block lives at assets/audio/<id>.mp3. Editing a paragraph changes
@@ -15,9 +15,9 @@ from bs4 import BeautifulSoup
 
 VOICE = "af_heart"          # Kokoro v1.0 voice Cort chose, December 3, 2026
 SPEED = 1.0
-BLOCKS = ["h1", "h2", "h3", "h4", "p", "li", "th", "td", "legend", "label", "summary"]
+BLOCKS = ["h1", "h2", "h3", "h4", "p", "li", "th", "td"]
 BLOCK_CLASSES = {"admonition-title", "lc-t", "lc-s"}
-SKIP_CLASSES = {"lesson-end", "meta", "lc-min", "lc-n", "refs", "refs-page"}
+SKIP_CLASSES = {"lesson-end", "meta", "lc-min", "lc-n", "refs-list"}  # refs-list: reference lists are never read aloud
 
 # How certain strings should sound. Changing this list regenerates the affected audio.
 SAY = [
@@ -44,12 +44,10 @@ SAY = [
 
 # Abbreviations people say as words. Every other all-caps abbreviation is read letter by letter.
 SAY_AS_WORD = {
+    "HOME": "home",
     "ACT": "act", "BIPOC": "bye-pock", "AIDS": "aids", "AND": "and", "SUDS": "suds",
     "DEAR": "dear", "MAN": "man", "MAP": "Map", "GIVE": "give", "FAST": "fast", "TIPP": "tip", "JAMA": "Jama", "SAGE": "Sage", "SAIGE": "Sage", "GLAAD": "Glad", "XIV": "fourteen", "II": "two", "ZIP": "zip",
-    "PFLAG": "P-flag", "SAMHSA": "Samsa", "WPATH": "W-path",
-    "WCAG": "W-cag", "AA": "double A", "AAA": "triple A", "WAVE": "wave", "COVID": "Covid", "POUR": "pour",
-    "VPAT": "V-pat", "PIAAC": "pee-ack", "HIPAA": "hippa", "POTS": "pots", "CART": "cart", "PAC": "pack", "COGA": "co-ga",
-    "JAWS": "jaws", "ASHA": "asha", "OK": "okay", "III": "three", "MM": "month", "DD": "day", "YYYY": "year",
+    "PFLAG": "P-flag", "SAMHSA": "Samsa", "WPATH": "W-path", "START": "start",
 }
 
 
@@ -129,9 +127,6 @@ def _is_block(el):
 
 def _skipped(el):
     for a in [el, *el.parents]:
-        # answer feedback starts hidden and is shown after the learner answers; the player skips it while hidden
-        if a.has_attr("hidden") and "fb" in (a.get("class") or []):
-            continue
         if a.name in ("nav", "script", "style") or a.has_attr("hidden"):
             return True
         if SKIP_CLASSES & set(a.get("class") or []):
