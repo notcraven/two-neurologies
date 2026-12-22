@@ -7,7 +7,7 @@ This module describes what tends to happen on each side, so you can build a way 
 !!! keypoints "Key points"
     - Many autistic people go from discomfort to overwhelm quickly in conflict, and need time to process.
     - Shutdown can look like stonewalling. It’s involuntary.
-    - Allistic partners can flood too, and lose access to clear thinking.
+    - Allistic partners can get overwhelmed too, and lose access to clear thinking.
     - Autistic repair often looks like a solution or a return to normal.
     - Writing can help a lot.
 

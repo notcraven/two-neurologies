@@ -2,7 +2,7 @@ time: About 35 to 50 minutes
 updated: 2026-12-22
 goals:
   - Describe how conflict tends to feel and unfold on each side.
-  - Tell shutdown apart from stonewalling, and recognize flooding.
+  - Tell shutdown apart from stonewalling, and recognize overwhelm on the allistic side.
   - Write a conflict plan you can both use.
 lessons:
   - slug: lesson-1
@@ -10,8 +10,8 @@ lessons:
     summary: How conflict can escalate, shutdown, and meltdown.
     pause: What happens to each of you when a conflict gets too big?
   - slug: lesson-2
-    title: Flooding, timing, and repair
-    summary: Flooding, the processing gap, repair that looks different, and writing.
+    title: Overwhelm, timing, and repair
+    summary: Allistic overwhelm, the processing gap, repair that looks different, and writing.
     pause: How does each of you tend to repair after a fight?
   - slug: lesson-3
     title: The same fight, from both sides
@@ -45,7 +45,7 @@ practice:
         - Has had an apology go unnoticed
 takeaways:
   - Shutdown can look like stonewalling, and it’s involuntary.
-  - Allistic partners can flood too.
+  - Allistic partners can get overwhelmed too.
   - Processing time and the need for resolution can both be met with a pause and a return time.
   - Writing can carry conversations that fall apart out loud.
 reflection:

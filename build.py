@@ -49,6 +49,9 @@ LOGS = {
     "conflict": dict(title="Our conflict plan", add="Add to the plan", where="modules/13/lesson-4.html",
                       intro="Each of you can add your own part. Only the first box is needed.",
                       fields=[("a", "When I start to get overloaded, I notice", "my words slow down"), ("b", "What I need when that happens", "a pause, and to write my side"), ("c", "How I'll come back to it", "within a day, in our shared note")]),
+    "needs": dict(title="Our needs map", add="Add to the map", where="modules/15/lesson-4.html",
+                  intro="Add one need at a time. Only the first box is needed.",
+                  fields=[("a", "What I need", "warning before plans change"), ("b", "Area", "routine, solitude, conflict, sensory, love"), ("c", "What meeting it looks like", "a text the day before")]),
 }
 
 

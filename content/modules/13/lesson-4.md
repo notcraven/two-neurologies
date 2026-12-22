@@ -8,7 +8,7 @@
 
 ## If you’re allistic
 
-**Watch for your own flooding.** If your heart is racing and you can’t really listen, take a break too.
+**Watch for your own overwhelm.** If your heart is racing and you can’t really listen, take a break too.
 
 **Let the pause happen.** If your partner says they need to stop, let them go. Pushing for an answer usually makes the answer take longer.
 

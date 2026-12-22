@@ -1,0 +1,61 @@
+time: About 25 to 40 minutes
+updated: 2026-12-22
+goals:
+  - Describe what a relationship that works well looks like for autistic and allistic partners.
+  - Recognize what’s already working between you.
+  - Set your next check-in.
+lessons:
+  - slug: lesson-1
+    title: What working well means
+    summary: Why this module exists, what working well means, and what research suggests.
+    pause: What would “working well” mean for the two of you?
+  - slug: lesson-2
+    title: Portraits
+    summary: Three new portraits, and couples you’ve already met.
+    pause: Which portrait felt closest to where you want to be?
+  - slug: lesson-3
+    title: Never finished
+    summary: The inside and outside experience, and why it keeps changing.
+    pause: What’s changed between you since you started this course?
+  - slug: lesson-4
+    title: Going on together
+    summary: What each of you can try, tools for both, and closing.
+    pause: What’s one thing that’s better now?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Working well
+      items:
+        - Feels seen as who they are
+        - Gets their needs met often enough
+        - Can repair after a conflict
+        - Isn’t treated as the problem
+    - title: Changes since starting
+      items:
+        - Reads a partner’s love more easily
+        - Asks for what they need in words more often
+        - Uses a signal or a shared scale
+        - Has a regular check-in
+    - title: Still hard
+      items:
+        - Still misses things a partner expected
+        - Still masks at home sometimes
+        - Still has the same argument now and then
+        - Feels hopeful anyway
+takeaways:
+  - Autistic and allistic relationships that work well are real.
+  - Working well means needs met often enough, and both of you seen.
+  - It’s never finished, and that’s part of it working.
+  - Neither of you is the problem.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What’s working between you now?
+    - What do you want to keep working on?
+    - What would you say to the two of you who started this course?
+talk:
+  question: What’s one thing that’s better between us since we started?
+  note: Each of you names one thing. Then set the date for your next check-in.
+closing: |
+  That’s the end of the course. Everything you’ve saved is on [My map](../../my-map.html). Come back to any module whenever you need it.

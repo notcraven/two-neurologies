@@ -33,12 +33,12 @@ parts:
     modules:
       - {number: 11, title: Routine and Rupture, subtitle: "Why routine matters, and what to do when plans change", live: true}
       - {number: 12, title: Sensory Life Together, subtitle: "Shared space, touch, and intimacy", live: true}
-      - {number: 13, title: Conflict Without a Common Script, subtitle: "Shutdown, meltdown, flooding, and repair that looks different", live: true}
+      - {number: 13, title: Conflict Without a Common Script, subtitle: "Shutdown, meltdown, overwhelm, and repair that looks different", live: true}
       - {number: 14, title: The Calibration Problem, subtitle: "Different scales for distress and urgency", live: true}
   - number: 5
     title: Building It Together
     blurb: Making the unspoken explicit, knowing when it isn't working, and what a relationship across this difference looks like when it does.
     modules:
-      - {number: 15, title: Building a Shared Framework, subtitle: "Needs maps, signals, and checking in on purpose", live: false}
-      - {number: 16, title: When It's Not Working, subtitle: "Hard or impossible, harm, and endings", live: false}
-      - {number: 17, title: What Good Looks Like, subtitle: "Portraits of relationships that work", live: false}
+      - {number: 15, title: Building a Shared Framework, subtitle: "Needs maps, signals, and checking in on purpose", live: true}
+      - {number: 16, title: When It's Not Working, subtitle: "Hard or impossible, harm, and endings", live: true}
+      - {number: 17, title: What Good Looks Like, subtitle: "Portraits of relationships that work", live: true}

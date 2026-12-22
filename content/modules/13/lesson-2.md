@@ -1,8 +1,8 @@
-## The allistic side: flooding
+## The allistic side: overwhelm
 
-Allistic partners get overwhelmed in conflict too. *Flooding* is a common term for when emotion rises so high that clear thinking gets hard: your heart races, you can’t really hear what the other person is saying, and you say things you don’t mean.
+Allistic partners get overwhelmed in conflict too. Emotion can rise so high that clear thinking gets hard: your heart races, you can’t really hear what the other person is saying, and you say things you don’t mean.
 
-When an allistic partner floods, they may push harder for resolution, raise their voice, or follow a partner who’s trying to leave. That can push an autistic partner further into overwhelm, and the cycle feeds itself.
+When an allistic partner is overwhelmed like this, they may push harder for resolution, raise their voice, or follow a partner who’s trying to leave. That can push an autistic partner further into overwhelm, and the cycle feeds itself.
 
 ## The processing gap
 
