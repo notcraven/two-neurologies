@@ -1,0 +1,61 @@
+time: About 35 to 50 minutes
+updated: 2026-12-22
+goals:
+  - Describe what masking involves and why it starts.
+  - Recognize masking collapse and autistic burnout at home.
+  - Agree on one way to make home a lower-mask place.
+lessons:
+  - slug: lesson-1
+    title: What masking is
+    summary: The work of seeming readable, where it starts, and masking with a partner.
+    pause: What, if anything, do you hold back at home that you’d do if nobody were watching?
+  - slug: lesson-2
+    title: When the mask slips
+    summary: Shutdown, meltdown, withdrawal, and autistic burnout.
+    pause: Have either of you had a stretch that looked like burnout? What helped, and what made it worse?
+  - slug: lesson-3
+    title: Meeting the unmasked person
+    summary: The inside and outside experience, double masking, and R. and N.
+    pause: What change in the other person have you found hardest to adjust to? What have you come to love?
+  - slug: lesson-4
+    title: Unmasking together
+    summary: What each of you can try, and tools for both.
+    pause: What’s one thing that could always be fine at home?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Masking
+      items:
+        - Makes eye contact on purpose
+        - Uses scripts for small talk or phone calls
+        - Holds back stimming around other people
+        - Isn’t sure where the mask ends and they begin
+    - title: Running out
+      items:
+        - Holds it together all day and falls apart at home
+        - Loses words when overwhelmed
+        - Has had a stretch where ordinary things became impossible
+        - Was told they were depressed when they were exhausted
+    - title: Changes at home
+      items:
+        - Has started stimming or dropping eye contact at home
+        - Has noticed a partner seems different since diagnosis
+        - Has said or heard “You never used to do that”
+        - Feels more relaxed at home than anywhere else
+takeaways:
+  - Masking is real-time translation, and it costs a lot.
+  - The mask often slips at home, because home is where it’s safest to stop.
+  - Autistic burnout can look like depression, and needs rest and lower demands.
+  - Unmasking is something you do together. It goes best when it’s met with curiosity.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What does masking cost in your home, and who pays it?
+    - What have you noticed about the other person when they’re less masked?
+    - What’s one thing you could do this week to lower the masking load at home?
+talk:
+  question: What could always be fine at home, even if it isn’t fine anywhere else?
+  note: Make a short list together. Keep it somewhere you’ll both see it.
+closing: |
+  That’s the end of Part 2. Part 3, coming next, turns to love and attachment.

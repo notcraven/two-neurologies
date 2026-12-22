@@ -35,4 +35,9 @@ The manuscript (Introduction and Chapters 1 to 4) and the book bible are in the 
 | 2 | The Allistic Default | Built |
 | 3 | How We Got Here | Built |
 | 4 | Recognition | Built |
-| 5 to 17 | Chapters 5 to 17 | Book bible only |
+| 5 | Different Signal | Built from the book bible; needs Cort's review |
+| 6 | The Unsent Message | Built from the book bible; needs Cort's review |
+| 7 | Masking as Translation | Built from the book bible; needs Cort's review |
+| 8 to 17 | Chapters 8 to 17 | Book bible only |
+
+Modules 5 to 7 were drafted from the bible's chapter notes before the chapters existed. Their composite couples (A. and S., L. and P., R. and N.) were invented for the course and need Cort's approval. When Cort writes those chapters, revise the modules to match.

@@ -17,9 +17,9 @@ parts:
     title: Communication
     blurb: Why the same words land differently, the gap between feeling and saying, and the cost of translating yourself all day.
     modules:
-      - {number: 5, title: Different Signal, subtitle: "Literal and layered meaning, and the double empathy problem at home", live: false}
-      - {number: 6, title: The Unsent Message, subtitle: "Alexithymia, and love that doesn't come out as words", live: false}
-      - {number: 7, title: Masking as Translation, subtitle: "The cost of being legible, and what happens when the mask comes off at home", live: false}
+      - {number: 5, title: Different Signal, subtitle: "Literal and layered meaning, and the double empathy problem at home", live: true}
+      - {number: 6, title: The Unsent Message, subtitle: "Alexithymia, and love that doesn't come out as words", live: true}
+      - {number: 7, title: Masking as Translation, subtitle: "The cost of being legible, and what happens when the mask comes off at home", live: true}
   - number: 3
     title: Love and Attachment
     blurb: How autistic people show love, how attachment forms, and why time alone keeps the relationship going.
