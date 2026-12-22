@@ -16,13 +16,14 @@ The repo first held a therapist version (December 18, 2026, on the Accessible Pr
 - Notice options: Sounds like me, Sounds like someone I love, Neither, Not sure. The first two go on My map under those headings.
 - Quick exit (button or Esc twice), and the National Domestic Violence Hotline in the footer and on Support right now.
 - Storage keys start with `tn-`.
+- Reread planner is the `reread` notebook in Module 4, Lesson 5.
 
 ## Open [decide]
 
 - Whether Part 1 launches before the rest is written.
 - Whether Chapter 3's history gets cut harder for clients.
 - Visual identity: currently Decoding Emotion's look with a two-circle hero.
-- Tools planned with later modules: Reread planner (4), Signal builder (10, the `signals` notebook in `build.py`), Conflict plan (13), Needs map (15).
+- Tools planned with later modules: Signal builder (10, the `signals` notebook in `build.py`), Conflict plan (13), Needs map (15).
 
 ## Sources
 
@@ -31,7 +32,7 @@ The manuscript (Introduction and Chapters 1 to 4) and the book bible are in the 
 | Module | Chapter | Status |
 | --- | --- | --- |
 | 1 | Two Neurologies | Built |
-| 2 | The Allistic Default | Drafted chapter |
-| 3 | How We Got Here | Drafted chapter |
-| 4 | Recognition | Drafted chapter |
+| 2 | The Allistic Default | Built |
+| 3 | How We Got Here | Built |
+| 4 | Recognition | Built |
 | 5 to 17 | Chapters 5 to 17 | Book bible only |

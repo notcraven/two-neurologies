@@ -10,9 +10,9 @@ parts:
     blurb: What autism is, the norm everyone was taught to measure against, where the diagnosis came from, and what happens when one of you finds a new word for yourself.
     modules:
       - {number: 1, title: Two Neurologies, subtitle: "Two valid ways a brain can be built, and why neither of you is the problem", live: true}
-      - {number: 2, title: The Allistic Default, subtitle: "The norm nobody named, and what it does in your relationship", live: false}
-      - {number: 3, title: How We Got Here, subtitle: "Where the ideas you both carry about autism came from", live: false}
-      - {number: 4, title: Recognition, subtitle: "Late identification, self-identification, and rereading your history together", live: false}
+      - {number: 2, title: The Allistic Default, subtitle: "The norm nobody named, and what it does in your relationship", live: true}
+      - {number: 3, title: How We Got Here, subtitle: "Where the ideas you both carry about autism came from", live: true}
+      - {number: 4, title: Recognition, subtitle: "Late identification, self-identification, and rereading your history together", live: true}
   - number: 2
     title: Communication
     blurb: Why the same words land differently, the gap between feeling and saying, and the cost of translating yourself all day.

@@ -1,0 +1,66 @@
+time: About 45 to 60 minutes
+updated: 2026-12-22
+goals:
+  - Explain why so many adults are missed by formal diagnosis.
+  - Describe what recognition can feel like from each side.
+  - Name the four common ways recognition strains a relationship.
+  - Set up a container for rereading your history together.
+lessons:
+  - slug: lesson-1
+    title: Two roads in
+    summary: What a formal diagnosis takes, and who gets filtered out.
+    pause: How did autism first come up in your relationship? Through a referral, a late night of reading, something else?
+  - slug: lesson-2
+    title: Self-identification
+    summary: Why the community treats it as legitimate, and the objections worth hearing.
+    pause: What would a formal diagnosis change for you, if anything? What would it cost?
+  - slug: lesson-3
+    title: From the inside and from the outside
+    summary: Relief, grief, and doubt for the autistic partner; relief, guilt, doubt, and fear for the allistic one.
+    pause: Which of the reactions in this lesson have you felt? Which surprised you?
+  - slug: lesson-4
+    title: Where it breaks
+    summary: The universal solvent, the excuse problem, the timeline mismatch, the documentation fight, and D. and K.
+    pause: Which of the four breaks have you been in? Who was on which side?
+  - slug: lesson-5
+    title: Rebuilding with accurate information
+    summary: What each of you can do, what you can do together, and a planner for the reread.
+    pause: What would a good container for your reread look like? When, where, and how long?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Recognition
+      items:
+        - Found the word for themselves through months of reading
+        - Felt relief and grief at the same time
+        - Keeps doubting whether the word really fits
+        - Recognized more than one thing about themselves around the same time
+    - title: Rereading the past
+      items:
+        - Keeps reopening old arguments with the new explanation
+        - Feels like every old argument is being retried and lost
+        - Is further along in processing this than the other person
+        - Wants proof, like a formal diagnosis, before believing it
+    - title: What happens after
+      items:
+        - Masks less at home now
+        - Misses the version of the other person who used to be more available
+        - Uses “that’s my autism” to end hard conversations
+        - Brings guilt about the past to the other person to be comforted
+takeaways:
+  - Formal diagnosis is out of reach for many adults, and self-identification is legitimate.
+  - Recognition rewrites the past for both of you, with relief, grief, guilt, doubt, and fear mixed together.
+  - Explanation isn’t absolution. “It wasn’t on purpose” and “it hurt you” can both be true.
+  - Give the reread a container, and expect a hard stretch before it gets easier.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What’s one moment from your past that looks different now?
+    - What sentence could you build, like D.’s, for the moments that land badly?
+    - Who could you take your own processing to, outside the relationship?
+talk:
+  question: When and where should we have the looking-back conversation, and how long should each one last?
+  note: Agree on a container before you open the archive. The Reread planner in Lesson 5 can hold the list.
+closing: |
+  That’s the end of Part 1. You now have the frame the rest of the course uses. Next, [Module 5](../05/index.html) starts Part 2 with communication: why the same words land so differently for each of you.
