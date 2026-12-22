@@ -17,7 +17,6 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 
-
   /* ---------- progress ---------- */
   let progress = store.get(PKEY, {});
   const isDone = (k) => !!progress[k];
@@ -26,7 +25,7 @@
   const started = store.get("tn-started-v1", {});
   const isStarted = (k) => !!started[k] && !isDone(k);
   const markStarted = (k) => { if (!started[k]) { started[k] = true; store.set("tn-started-v1", started); } };
-  const setLast = (step, screen, total) => store.set("tn-last", { step, screen: screen || null, total: total || null });
+  const setLast = (step, screen, total) => step.startsWith("atlas/") || store.set("tn-last", { step, screen: screen || null, total: total || null });
   const lastPlace = () => { const l = store.get("tn-last", null); return l && l.step && !isDone(l.step) ? l : null; };
   const placeHref = (l) => l.step.split("/")[1] + ".html" + (l.screen ? "#s" + l.screen : "");
   const placeText = (l) => ((window.BA_TITLES || {})[l.step] || "your last step")
@@ -50,9 +49,8 @@
     });
     $$("[data-complete]").forEach((b) => {
       const done = isDone(b.dataset.complete);
-      b.textContent = done ? "Completed ✓" : b.dataset.label;
-      const undo = b.nextElementSibling;
-      if (undo && undo.matches("[data-undo-complete]")) undo.hidden = !done;
+      b.setAttribute("aria-pressed", done ? "true" : "false");
+      b.textContent = done ? "Completed ✓ (undo)" : b.dataset.label;
     });
     $$("[data-resume-module]").forEach((a) => {
       const steps = STEPS[a.dataset.resumeModule] || [];
@@ -111,62 +109,14 @@
     });
   }
 
-  /* The main button only ever marks complete, so clicking it after the lesson completed itself can't undo it.
-     Undoing is a separate, smaller button that appears once something is complete. */
   $$("[data-complete]").forEach((b) => {
     b.dataset.label = b.textContent;
-    b.removeAttribute("aria-pressed");
-    const k = b.dataset.complete;
-    const msg = () => b.parentElement.querySelector(".complete-msg");
-    const undo = document.createElement("button");
-    undo.type = "button";
-    undo.className = "linkish undo-complete";
-    undo.dataset.undoComplete = k;
-    undo.textContent = "Mark as not complete";
-    undo.hidden = true;
-    b.after(undo);
     b.addEventListener("click", () => {
-      const was = isDone(k);
-      setDone(k, true);
-      const m = msg();
-      if (m) m.textContent = was ? "Already marked complete. Use Next below to keep going." : "Saved. Use Next below to keep going.";
-    });
-    undo.addEventListener("click", () => {
-      setDone(k, false);
-      const m = msg();
-      if (m) m.textContent = "Marked as not complete.";
-      b.focus();
-    });
-  });
-
-  /* ---------- single questions and practice scenarios ---------- */
-  $$("[data-question]").forEach((form) => {
-    const showAll = $("[data-show-all]", form);
-    form.addEventListener("submit", (ev) => {
-      ev.preventDefault();
-      const picked = $("input:checked", form);
-      const fbs = $$("[data-fb]", form);
-      $$(".opt", form).forEach((o) => o.classList.remove("is-right", "is-wrong"));
-      fbs.forEach((f) => (f.hidden = true));
-      let hint = $(".fb-hint", form);
-      if (!picked) {
-        if (!hint) { hint = document.createElement("p"); hint.className = "fb fb-hint"; $(".fb-wrap", form).append(hint); }
-        hint.hidden = false; hint.textContent = "Choose an option first.";
-        return;
-      }
-      if (hint) hint.hidden = true;
-      const right = $("input[data-correct]", form);
-      right.closest(".opt").classList.add("is-right");
-      if (picked !== right) picked.closest(".opt").classList.add("is-wrong");
-      fbs.forEach((f) => (f.style.order = ""));
-      fbs[+picked.value].style.order = "-1";
-      fbs[+picked.value].hidden = false;
-      if (picked !== right) fbs[+right.value].hidden = false;
-      if (showAll) showAll.hidden = false;
-    });
-    if (showAll) showAll.addEventListener("click", () => {
-      $$("[data-fb]", form).forEach((f) => (f.hidden = false));
-      showAll.hidden = true;
+      const k = b.dataset.complete;
+      const now = !isDone(k);
+      setDone(k, now);
+      const msg = b.parentElement.querySelector(".complete-msg");
+      if (msg) msg.textContent = now ? "Saved. Use Next below to keep going." : "Marked as not complete.";
     });
   });
 
@@ -175,138 +125,6 @@
     const built = a.dataset.feedback;
     a.addEventListener("click", () => {
       a.href = a.href.replace(encodeURIComponent(built).replace(/%2F/g, "/"), encodeURIComponent(location.href));
-    });
-  });
-
-  /* ---------- Appendix E: advocacy self-assessment (saved as tn-advocacy) ---------- */
-  const adv = $("[data-adv]");
-  if (adv) {
-    const KEY = "tn-advocacy";
-    let saved = store.get(KEY, { rate: {}, pri: {}, fields: {} });
-    const rates = $$("[data-adv-rate]", adv), pris = $$("[data-adv-pri]", adv), fields = $$("[data-adv-field]", adv);
-    const advStatus = $("[data-adv-status]", adv);
-    rates.forEach((r) => { if (saved.rate[r.name] === r.value) r.checked = true; });
-    pris.forEach((c) => { c.checked = !!saved.pri[c.name]; });
-    fields.forEach((f) => { if (saved.fields[f.dataset.advField] != null) f.value = saved.fields[f.dataset.advField]; });
-    const save = () => store.set(KEY, saved);
-    function tally() {
-      const tot = { not: 0, dev: 0, con: 0, pri: 0 };
-      $$("[data-adv-section]", adv).forEach((sec) => {
-        const n = sec.dataset.advSection, t = { not: 0, dev: 0, con: 0, pri: 0, answered: 0 };
-        $$("[data-adv-rate]:checked", sec).forEach((r) => { t[r.value]++; t.answered++; });
-        t.pri = $$("[data-adv-pri]:checked", sec).length;
-        const tl = $(`[data-adv-tally="${n}"]`, adv), row = $(`[data-adv-row="${n}"]`, adv);
-        Object.keys(t).forEach((k) => { $$(`[data-t="${k}"]`, tl).forEach((x) => (x.textContent = t[k])); if (row) $$(`[data-t="${k}"]`, row).forEach((x) => (x.textContent = t[k])); });
-        ["not", "dev", "con", "pri"].forEach((k) => (tot[k] += t[k]));
-      });
-      const tr = $('[data-adv-row="total"]', adv);
-      Object.keys(tot).forEach((k) => $$(`[data-t="${k}"]`, tr).forEach((x) => (x.textContent = tot[k])));
-      const list = $("[data-adv-pri-list]", adv), checked = $$("[data-adv-pri]:checked", adv);
-      list.innerHTML = "";
-      checked.forEach((c) => {
-        const li = document.createElement("li");
-        const sec = $(`[data-adv-section="${c.dataset.sec}"] h2`, adv);
-        li.textContent = c.dataset.item;
-        const sm = document.createElement("small"); sm.textContent = " " + (sec ? sec.textContent.replace(/^Section \d+\s*/, "") : "");
-        li.append(sm); list.append(li);
-      });
-      $("[data-adv-pri-none]", adv).hidden = checked.length > 0;
-      if (checked.length > 5) advStatus.textContent = `You’ve marked ${checked.length} priorities. Consider narrowing to the ones that matter most right now.`;
-      else if (advStatus.textContent.startsWith("You’ve marked")) advStatus.textContent = "";
-    }
-    rates.forEach((r) => r.addEventListener("change", () => { saved.rate[r.name] = r.value; save(); tally(); }));
-    pris.forEach((c) => c.addEventListener("change", () => { if (c.checked) saved.pri[c.name] = true; else delete saved.pri[c.name]; save(); tally(); }));
-    fields.forEach((f) => f.addEventListener("input", () => { saved.fields[f.dataset.advField] = f.value; save(); }));
-    $("[data-adv-print]", adv).addEventListener("click", () => window.print());
-    const clr = $("[data-adv-clear]", adv), clrLabel = clr.textContent;
-    let armed = false;
-    clr.addEventListener("click", () => {
-      if (!armed) { armed = true; clr.textContent = "Click again to clear"; return; }
-      armed = false; clr.textContent = clrLabel;
-      saved = { rate: {}, pri: {}, fields: {} };
-      try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
-      rates.forEach((r) => (r.checked = false)); pris.forEach((c) => (c.checked = false)); fields.forEach((f) => (f.value = ""));
-      tally(); advStatus.textContent = "All answers cleared.";
-    });
-    tally();
-  }
-
-  /* ---------- final assessment status (home and My progress) ---------- */
-  $$("[data-final-status]").forEach((el) => {
-    const best = store.get("tn-quiz-final", null);
-    el.textContent = isDone("final") ? `Passed. Your best score is ${Number(best)}%.`
-      : best !== null ? `Your best score so far is ${Number(best)}%. You need 80% to pass.` : "Not taken yet.";
-  });
-
-  /* ---------- knowledge check ---------- */
-  $$("[data-quiz]").forEach((form) => {
-    const result = $(".quiz-result", form);
-    const retake = $("[data-retake]", form);
-    const pass = +form.dataset.pass || 80;
-    const best = store.get("tn-quiz-" + form.dataset.key, null);
-    if (best !== null) result.innerHTML = `<p>Your best score so far: ${Number(best)}%.</p>`;
-    // Long forms (the final assessment) keep unsubmitted answers so a learner can stop partway.
-    const ansKey = form.hasAttribute("data-save-answers") ? "tn-answers-" + form.dataset.key : null;
-    if (ansKey) {
-      const saved = store.get(ansKey, {});
-      for (const [name, val] of Object.entries(saved)) {
-        const el = form.querySelector(`input[name="${CSS.escape(name)}"][value="${CSS.escape(String(val))}"]`);
-        if (el) el.checked = true;
-      }
-      form.addEventListener("change", (ev) => {
-        if (ev.target.type !== "radio") return;
-        const cur = store.get(ansKey, {}); cur[ev.target.name] = ev.target.value; store.set(ansKey, cur);
-      });
-    }
-
-    form.addEventListener("submit", (ev) => {
-      ev.preventDefault();
-      const qs = $$("[data-qz]", form);
-      const missing = qs.filter((q) => !$("input:checked", q));
-      if (missing.length) {
-        result.className = "quiz-result";
-        result.textContent = `${missing.length} question${missing.length > 1 ? "s" : ""} still unanswered. Answer every question, then submit.`;
-        const first = $("input", missing[0]);
-        if (first) first.focus();
-        return;
-      }
-      let right = 0;
-      qs.forEach((q) => {
-        const picked = $("input:checked", q);
-        const correct = $("input[data-correct]", q);
-        const ok = picked === correct;
-        if (ok) right++;
-        correct.closest(".opt").classList.add("is-right");
-        if (!ok) picked.closest(".opt").classList.add("is-wrong");
-        const ex = $(".qz-ex", q);
-        ex.hidden = false;
-        ex.classList.toggle("fb-wrong", !ok);
-        $("[data-verdict]", q).textContent = ok ? "Correct." : "Not quite.";
-        $$("input", q).forEach((i) => (i.disabled = true));
-      });
-      const pct = Math.round((100 * right) / qs.length);
-      const passed = pct >= pass;
-      const prevBest = store.get("tn-quiz-" + form.dataset.key, 0);
-      store.set("tn-quiz-" + form.dataset.key, Math.max(prevBest, pct));
-      if (passed) setDone(form.dataset.key, true);
-      if (ansKey) { try { localStorage.removeItem(ansKey); } catch (e) { /* ignore */ } }
-      result.className = "quiz-result" + (passed ? " pass" : "");
-      result.innerHTML = `<strong>${right} of ${qs.length} (${pct}%)</strong>` +
-        (passed ? (form.dataset.passMsg || "You passed. This module's knowledge check is marked complete.")
-                : `You need ${pass}% to pass. Review the explanations below each question, then retake.`);
-      $("button[type=submit]", form).hidden = true;
-      retake.hidden = false;
-      result.focus();
-    });
-
-    form.addEventListener("reset", () => {
-      $$(".opt", form).forEach((o) => o.classList.remove("is-right", "is-wrong"));
-      $$(".qz-ex", form).forEach((e) => (e.hidden = true));
-      $$("input", form).forEach((i) => (i.disabled = false));
-      result.className = "quiz-result"; result.textContent = "";
-      $("button[type=submit]", form).hidden = false;
-      retake.hidden = true;
-      window.scrollTo({ top: form.offsetTop - 90 });
     });
   });
 
@@ -359,33 +177,9 @@
     clr.addEventListener("blur", () => { armed = false; clr.textContent = "Clear notes"; });
   });
 
-  /* ---------- glossary search ---------- */
-  const q = $("#gl-q");
-  if (q) {
-    const entries = $$("[data-gl]");
-    const groups = $$(".gl-group");
-    const count = $("[data-gl-count]");
-    const none = $(".gl-none");
-    entries.forEach((e) => (e.dataset.text = e.textContent.toLowerCase()));
-    const run = () => {
-      const term = q.value.trim().toLowerCase();
-      let n = 0;
-      entries.forEach((e) => {
-        const hit = !term || e.dataset.text.includes(term);
-        e.hidden = !hit;
-        if (hit) n++;
-      });
-      groups.forEach((g) => (g.hidden = !$$("[data-gl]", g).some((e) => !e.hidden)));
-      count.textContent = n;
-      none.hidden = n > 0;
-    };
-    q.addEventListener("input", run);
-  }
-
-
   /* ---------- reading settings ---------- */
   const RS_KEY = "tn-reading";
-  const rsDefaults = { theme: "dark", size: "md", spacing: "md", width: "md", focus: "off" };
+  const rsDefaults = { theme: "dark", size: "md", spacing: "md", width: "md", focus: "off", quiet: "off" };
   let rs = Object.assign({}, rsDefaults, store.get(RS_KEY, {}));
   const html = document.documentElement;
   const applyRS = () => {
@@ -424,6 +218,7 @@
         if (inp) inp.checked = true;
       });
       $('input[name="rs-focus"]', rsPanel).checked = rs.focus === "on";
+      $('input[name="rs-quiet"]', rsPanel).checked = rs.quiet === "on";
     };
     const open = (v) => {
       rsPanel.hidden = !v;
@@ -435,7 +230,8 @@
     $("[data-rs-reset]", rsPanel).addEventListener("click", () => { rs = Object.assign({}, rsDefaults, { theme: rs.theme }); syncInputs(); applyRS(); });
     rsPanel.addEventListener("change", (e) => {
       const n = e.target.name;
-      if (n === "rs-focus") rs.focus = e.target.checked ? "on" : "off";
+      if (n === "rs-quiet") rs.quiet = e.target.checked ? "on" : "off";
+      else if (n === "rs-focus") rs.focus = e.target.checked ? "on" : "off";
       else if (n && n.startsWith("rs-")) rs[n.slice(3)] = e.target.value;
       applyRS();
     });
@@ -532,7 +328,7 @@
         window.location.href = link.href;
         return true;
       }
-      status.textContent = "That’s the last lesson in this module. The next step is on screen when you’re ready.";
+      status.textContent = "That’s the end. The next step is on screen when you’re ready.";
       return false;
     }
     function mediaInfo() {
@@ -560,10 +356,7 @@
     function build() {
       queue = [];
       regions().forEach((reg) => $$("[data-tts]", reg).forEach((el) => {
-        // skip what isn't on screen: unanswered feedback, closed "reread" and reference sections
-        if (el.closest("[hidden]")) return;
-        const shut = el.closest("details:not([open])");
-        if (shut && !el.closest("summary")) return;
+        if (el.closest("details:not([open])")) return;   // skip collapsed answers (capstone sample responses)
         if (AUD.has(el.dataset.tts)) queue.push({ el, id: el.dataset.tts, kind: "audio" });
         else if (hasSynth) queue.push(...deviceItems(el));
       }));
@@ -684,6 +477,27 @@
     new ResizeObserver(setH).observe(head); setH();
   }
 
+
+  /* ---------- quick exit: button, or Esc twice within a second ---------- */
+  const qe = $("[data-quick-exit]");
+  if (qe) {
+    const leave = (e) => {
+      if (e) e.preventDefault();
+      try { window.speechSynthesis && speechSynthesis.cancel(); } catch (err) { /* ignore */ }
+      document.querySelectorAll("audio").forEach((a) => { try { a.pause(); } catch (err) { /* ignore */ } });
+      document.body.style.visibility = "hidden";
+      window.location.replace(qe.href);
+    };
+    qe.addEventListener("click", leave);
+    let lastEsc = 0;
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const now = Date.now();
+      if (now - lastEsc < 1000) leave();
+      lastEsc = now;
+    });
+  }
+
   /* ---------- remember the module page the learner is on ---------- */
   const curStep = $(".steps a[aria-current='page']");
   const curKey = curStep && curStep.closest("[data-step]").dataset.step;
@@ -716,10 +530,10 @@
     /* Reaching the end of a lesson counts it as complete; the button below still undoes it. */
     const autoComplete = () => {
       const k = lesson.dataset.lesson;
-      if (isDone(k)) return;
+      if (isDone(k) || k.startsWith("atlas/")) return;
       setDone(k, true);
       const msg = $(".complete-msg", end);
-      if (msg) msg.textContent = "Marked complete because you reached the end.";
+      if (msg) msg.textContent = "Marked complete because you reached the end. Use the button to undo.";
     };
     let view = store.get("tn-view", "step");
     let cur = 1;
@@ -734,9 +548,6 @@
       screens.forEach((s) => (s.hidden = step && +s.dataset.screen !== cur));
       nav.hidden = !step;
       end.hidden = step && cur !== total;
-      // the page-level Next goes to the next lesson, so in one-section-at-a-time view it waits for the last section
-      const pagerNext = $(".pager-next");
-      if (pagerNext) pagerNext.hidden = step && cur !== total;
       prev.disabled = cur === 1;
       next.hidden = cur === total;
       const nt = tocLinks[cur] ? tocLinks[cur].dataset.title : "";
@@ -770,13 +581,6 @@
       try { history.replaceState(null, "", "#s" + cur); } catch (e) { location.hash = "s" + cur; }
       render(focus);
     }
-    // one-section lessons keep Listen; the section switch and meter only matter with two or more
-    if (total <= 1) {
-      bar.hidden = false;
-      const vs = $(".view-switch", bar), meter = $("[data-step-meter]", bar);
-      if (vs) vs.hidden = true;
-      if (meter) meter.hidden = true;
-    }
     if (total > 1) {
       bar.hidden = false;
       cur = fromHash() || store.get(posKey, 1);
@@ -808,8 +612,7 @@
   /* ---------- My progress: save, restore, clear ---------- */
   const ppPage = $("[data-progress-page]");
   if (ppPage) {
-    const APP = "two-neurologies";   // internal ID in progress files
-    const fromOld = (k) => k;
+    const APP = "two-neurologies";
     const ours = () => {
       const out = {};
       try {
@@ -832,9 +635,8 @@
         const n = steps.filter((k) => prog[k]).length;
         return `Module ${Number(slug)}: ${n} of ${steps.length} steps`;
       });
-      const notes = Object.keys(data).filter((k) => k.startsWith("tn-notes-")).length;
-      if (prog["final"]) parts.push("final assessment passed");
-      return parts.join("; ") + (notes ? `; reflection notes for ${notes} module${notes > 1 ? "s" : ""}` : "");
+      const notes = Object.keys(data).some((k) => k.startsWith("tn-notes-") || k.startsWith("tn-sounds-") || k.startsWith("tn-log-") || k === "tn-map");
+      return parts.join("; ") + (notes ? "; your map, answers, and notes" : "");
     };
 
     // best quiz scores in the summary
@@ -876,7 +678,7 @@
     let pending = null;
     let pendingMode = "file";
     const DEVICE_KEYS = ["tn-reading", "tn-view", "tn-listen-rate", "tn-listen-auto"];
-    const isNote = (k) => k.startsWith("tn-notes-");
+    const isNote = (k) => k.startsWith("tn-notes-") || k.startsWith("tn-sounds-") || k.startsWith("tn-log-") || k === "tn-map";
     const fail = (msg) => { pending = null; preview.hidden = true; restoreStatus.classList.add("is-error"); restoreStatus.textContent = msg; fileInput.value = ""; };
     fileInput.addEventListener("change", () => {
       restoreStatus.textContent = ""; restoreStatus.classList.remove("is-error");
@@ -890,8 +692,7 @@
         if (!parsed || parsed.app !== APP || typeof parsed.data !== "object" || parsed.data === null)
           return fail("That file isn't a Two Neurologies progress file.");
         const data = {};
-        for (const [k0, v] of Object.entries(parsed.data)) {
-          const k = fromOld(k0);
+        for (const [k, v] of Object.entries(parsed.data)) {
           if (typeof k === "string" && k.startsWith("tn-") && typeof v === "string") data[k] = v;
         }
         if (!Object.keys(data).length) return fail("That progress file is empty.");
@@ -980,7 +781,7 @@
         say(`Ready: ${summarize(data)}. Scan the code with your other device’s camera.`);
       } else {
         qrBox.hidden = true;
-        say(`Your progress is too large for a QR code${withNotes ? ", usually because of long reflection notes. Turn off notes, or" : "."} Copy the transfer link instead, or use a progress file.`, true);
+        say(`Your progress is too large for a QR code${withNotes ? ", usually because of a long map or notes. Turn off notes, or" : "."} Copy the transfer link instead, or use a progress file.`, true);
       }
     });
     $("[data-pp-copy]").addEventListener("click", async () => {
@@ -996,12 +797,12 @@
       unpack(code).then((parsed) => {
         if (!parsed || parsed.app !== APP || typeof parsed.data !== "object" || parsed.data === null) throw new Error("bad");
         const data = {};
-        for (const [k0, v] of Object.entries(parsed.data)) { const k = fromOld(k0); if (k.startsWith("tn-") && typeof v === "string") data[k] = v; }
+        for (const [k, v] of Object.entries(parsed.data)) if (k.startsWith("tn-") && typeof v === "string") data[k] = v;
         if (!Object.keys(data).length) throw new Error("bad");
         pending = data; pendingMode = "transfer";
         const when = new Date(parsed.saved);
         const whenText = !isNaN(when) ? ` It was created ${when.toLocaleString([], { dateStyle: "long", timeStyle: "short" })}.` : "";
-        const notesText = Object.keys(data).some(isNote) ? "" : " Reflection notes already in this browser will stay.";
+        const notesText = Object.keys(data).some(isNote) ? "" : " The map, answers, and notes already in this browser will stay.";
         previewText.textContent = `This transfer code has: ${summarize(data)}.${whenText} Bringing it in replaces the progress in this browser.${notesText}`;
         $("[data-pp-restore]").textContent = "Bring this progress into this browser";
         preview.hidden = false;
@@ -1022,166 +823,6 @@
       location.reload();
     });
     clearBtn.addEventListener("blur", () => { armed = false; clearBtn.textContent = "Clear all progress"; });
-  }
-
-  /* ---------- practice audit (Module 3 step and Appendix C page) ---------- */
-  $$("[data-audit]").forEach((root) => {
-    const key = "tn-audit-" + root.dataset.audit;
-    const status = $("[data-audit-status]", root);
-    const inputs = $$("[data-audit-input]", root);
-    const fields = $$("[data-audit-field]", root);
-    let saved = store.get(key, { answers: {}, fields: {} });
-    saved.answers = saved.answers || {}; saved.fields = saved.fields || {};
-    inputs.forEach((r) => { r.checked = saved.answers[r.name] === r.value; });
-    fields.forEach((f) => { f.value = saved.fields[f.dataset.auditField] || ""; });
-    const save = () => {
-      if (!store.set(key, saved)) status.textContent = "This browser isn't allowing saved answers. Print or save as PDF before you leave.";
-    };
-    const KEYS = ["ip", "prog", "not", "na"];
-    function tally() {
-      const totals = { ip: 0, prog: 0, not: 0, na: 0, answered: 0 };
-      $$("[data-audit-domain]", root).forEach((dom) => {
-        const di = dom.dataset.auditDomain;
-        const c = { ip: 0, prog: 0, not: 0, na: 0, answered: 0 };
-        $$("[data-audit-input]:checked", dom).forEach((r) => { c[r.value]++; c.answered++; });
-        const line = $(`[data-audit-tally="${di}"]`, root);
-        Object.keys(c).forEach((k) => { const el = $(`[data-t="${k}"]`, line); if (el) el.textContent = c[k]; totals[k] += c[k]; });
-        const row = $(`[data-sum-row="${di}"]`, root);
-        if (row) KEYS.forEach((k) => { $(`[data-t="${k}"]`, row).textContent = c[k]; });
-      });
-      const tot = $('[data-sum-row="total"]', root);
-      if (tot) KEYS.forEach((k) => { $(`[data-t="${k}"]`, tot).textContent = totals[k]; });
-      const ans = $("[data-audit-answered]", root);
-      if (ans) ans.textContent = `${totals.answered} of ${inputs.length / 4} items answered.`;
-      const bands = $$("[data-band-min]", root);
-      let hit = null;
-      if (totals.answered) hit = bands.find((b) => totals.ip >= Number(b.dataset.bandMin));
-      bands.forEach((b) => {
-        b.classList.toggle("is-yours", b === hit);
-        $(".audit-yours", b).hidden = b !== hit;
-      });
-    }
-    inputs.forEach((r) => r.addEventListener("change", () => {
-      saved.answers[r.name] = r.value; save(); tally();
-    }));
-    let timer;
-    fields.forEach((f) => {
-      const ev = f.tagName === "SELECT" || f.type === "date" ? "change" : "input";
-      f.addEventListener(ev, () => {
-        saved.fields[f.dataset.auditField] = f.value;
-        clearTimeout(timer); timer = setTimeout(save, 400);
-      });
-    });
-    const pr = $("[data-audit-print]", root);
-    if (pr) pr.addEventListener("click", () => window.print());
-    const clr = $("[data-audit-clear]", root);
-    if (clr) {
-      const label = clr.textContent;
-      let armed = false;
-      clr.addEventListener("click", () => {
-        if (!armed) { armed = true; clr.textContent = "Click again to clear"; status.textContent = ""; return; }
-        armed = false; clr.textContent = label;
-        saved = { answers: {}, fields: {} };
-        try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
-        inputs.forEach((r) => { r.checked = false; });
-        fields.forEach((f) => { f.value = ""; });
-        tally();
-        status.textContent = "Answers cleared.";
-      });
-      clr.addEventListener("blur", () => { armed = false; clr.textContent = label; });
-    }
-    tally();
-  });
-
-  /* practice audit step: office or telehealth version (choice kept in tn-audit-version) */
-  $$("[data-audit-version]").forEach((fs) => {
-    const radios = $$("input[type=radio]", fs);
-    const show = (key) => {
-      $$("[data-audit-variant]").forEach((r) => { r.hidden = r.dataset.auditVariant !== key; });
-      radios.forEach((r) => { r.checked = r.value === key; });
-    };
-    const savedV = store.get("tn-audit-version", null);
-    if (savedV && radios.some((r) => r.value === savedV)) show(savedV);
-    radios.forEach((r) => r.addEventListener("change", () => { show(r.value); store.set("tn-audit-version", r.value); }));
-  });
-
-  /* ---------- pre-course quiz: instant feedback, one question at a time, not scored ---------- */
-  const PRE = "tn-precourse";
-  const preState = () => { const s = store.get(PRE, {}); s.a = s.a || {}; return s; };
-  $$("[data-pre-status]").forEach((el) => {
-    const n = Object.keys(preState().a).length, t = +el.dataset.preStatus;
-    el.textContent = !n ? "Not started." : n >= t ? "Done. You can look back at your answers anytime." : `${n} of ${t} answered.`;
-  });
-  const pre = $("[data-pre]");
-  if (pre) {
-    const qs = $$("[data-pre-q]", pre), total = qs.length, end = $("[data-pre-end]", pre);
-    const nav = $("[data-pre-nav]", pre), back = $("[data-pre-back]", pre), next = $("[data-pre-next]", pre);
-    const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-    let st = preState(), pos = 0;
-
-    const reveal = (q, i, announce) => {
-      const opts = $$(".pre-opt", q), chosen = opts[i], right = opts.find((o) => o.hasAttribute("data-correct"));
-      const fb = (o) => esc($(`[data-fb="${o.dataset.opt}"]`, q).textContent);
-      const txt = (o) => esc($(".pre-text", o).textContent);
-      opts.forEach((o) => {
-        o.setAttribute("aria-disabled", "true");
-        o.setAttribute("aria-pressed", o === chosen ? "true" : "false");
-        o.classList.toggle("is-right", o === right);
-        o.classList.toggle("is-wrong", o === chosen && o !== right);
-      });
-      const ok = chosen === right;
-      let first = `<p class="fb ${ok ? "fb-right" : "fb-wrong"}"><strong>${ok ? "Yes." : "Not quite."}</strong> ${fb(chosen)}</p>`;
-      if (!ok) first += `<p class="fb fb-right"><strong>The answer that fits:</strong> ${txt(right)} ${fb(right)}</p>`;
-      const others = opts.filter((o) => o !== chosen && o !== right);
-      const more = $("[data-pre-more]", q);
-      $$(".pre-why", more).forEach((d) => d.remove());
-      if (others.length) {
-        more.insertAdjacentHTML("afterbegin", `<details class="pre-why"><summary>Why the other ${others.length > 1 ? "answers miss" : "answer misses"}</summary>`
-          + others.map((o) => `<p><strong>${txt(o)}</strong> ${fb(o)}</p>`).join("") + "</details>");
-      }
-      const live = $("[data-pre-live]", q);
-      if (announce) { live.innerHTML = ""; setTimeout(() => { live.innerHTML = first; }, 50); } else live.innerHTML = first;
-      more.hidden = false;
-      q.classList.add("is-answered");
-    };
-
-    const show = (n, focus) => {
-      pos = Math.max(0, Math.min(total, n));
-      qs.forEach((q, k) => { q.hidden = k !== pos; });
-      end.hidden = pos !== total;
-      $("[data-pre-count]", pre).textContent = pos < total ? `Question ${pos + 1} of ${total}` : `Finished: ${Object.keys(st.a).length} of ${total} answered`;
-      $("[data-pre-bar]", pre).style.width = `${(Math.min(pos + 1, total) / total) * 100}%`;
-      back.hidden = pos === 0;
-      next.hidden = pos === total;
-      next.textContent = pos === total - 1 ? "Finish" : "Next question";
-      st.pos = pos; store.set(PRE, st);
-      if (focus) $(pos < total ? `#pq${pos + 1}` : "#pre-end-h", pre).focus();
-    };
-
-    qs.forEach((q, k) => {
-      const opts = $$(".pre-opt", q);
-      opts.forEach((o, i) => o.addEventListener("click", () => {
-        if (q.classList.contains("is-answered")) return;
-        st.a[k + 1] = i; store.set(PRE, st);
-        reveal(q, i, true);
-      }));
-      if (st.a[k + 1] != null && opts[st.a[k + 1]]) reveal(q, st.a[k + 1], false);
-    });
-    $("[data-pre-top]", pre).hidden = false;
-    nav.hidden = false;
-    back.addEventListener("click", () => show(pos - 1, true));
-    next.addEventListener("click", () => show(pos + 1, true));
-    $("[data-pre-clear]", pre).addEventListener("click", () => {
-      st = { a: {} }; store.set(PRE, st);
-      qs.forEach((q) => {
-        q.classList.remove("is-answered");
-        $$(".pre-opt", q).forEach((o) => { o.removeAttribute("aria-disabled"); o.removeAttribute("aria-pressed"); o.classList.remove("is-right", "is-wrong"); });
-        $("[data-pre-live]", q).innerHTML = "";
-        const more = $("[data-pre-more]", q); more.hidden = true; $$(".pre-why", more).forEach((d) => d.remove());
-      });
-      show(0, true);
-    });
-    show(Number.isInteger(st.pos) ? st.pos : 0, false);
   }
 
   /* collapse module contents on narrow screens */

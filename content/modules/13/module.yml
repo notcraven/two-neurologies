@@ -1,0 +1,61 @@
+time: About 35 to 50 minutes
+updated: 2026-12-22
+goals:
+  - Describe how conflict tends to feel and unfold on each side.
+  - Tell shutdown apart from stonewalling, and recognize overwhelm on the allistic side.
+  - Write a conflict plan you can both use.
+lessons:
+  - slug: lesson-1
+    title: Shutdown and meltdown
+    summary: How conflict can escalate, shutdown, and meltdown.
+    pause: What happens to each of you when a conflict gets too big?
+  - slug: lesson-2
+    title: Overwhelm, timing, and repair
+    summary: Allistic overwhelm, the processing gap, repair that looks different, and writing.
+    pause: How does each of you tend to repair after a fight?
+  - slug: lesson-3
+    title: The same fight, from both sides
+    summary: The inside and outside experience, and V. and Y.
+    pause: What does your usual fight look like, step by step?
+  - slug: lesson-4
+    title: A plan for conflict
+    summary: What each of you can try, tools for both, and Our conflict plan.
+    pause: What would you want in your conflict plan?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: In the moment
+      items:
+        - Loses words during an argument
+        - Leaves the room when a fight gets too big
+        - Pushes for an answer when things feel unresolved
+        - Feels their heart race and can’t really listen
+    - title: Timing
+      items:
+        - Needs hours or days to know what they think
+        - Needs to resolve things before bed
+        - Has felt punished by a partner’s silence
+        - Has felt chased during a fight
+    - title: Repair
+      items:
+        - Repairs by fixing the problem or acting normal
+        - Repairs by talking it through and apologizing
+        - Writes things better than saying them
+        - Has had an apology go unnoticed
+takeaways:
+  - Shutdown can look like stonewalling, and it’s involuntary.
+  - Allistic partners can get overwhelmed too.
+  - Processing time and the need for resolution can both be met with a pause and a return time.
+  - Writing can carry conversations that fall apart out loud.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What happens in your body when a conflict starts?
+    - What repair from the other person might you have missed?
+    - What would make your next disagreement go better?
+talk:
+  question: What should our pause word be, and how long should a pause last?
+  note: Agree on both before your next disagreement, while things are calm. You can write it into Our conflict plan in Lesson 4.
+closing: |
+  Next, [Module 14](../14/index.html) looks at calibration: why the two of you may rate distress and urgency on different scales.

@@ -1,0 +1,61 @@
+time: About 35 to 50 minutes
+updated: 2026-12-22
+goals:
+  - Name where the main ideas about autism came from, and who built them.
+  - Recognize deficit-framework language when you hear it.
+  - Notice which inherited picture each of you is working from.
+lessons:
+  - slug: lesson-1
+    title: What you both inherited
+    summary: Why the history matters between you, and what Kanner and Asperger built.
+    pause: When did you first hear the word autism? What picture came with it?
+  - slug: lesson-2
+    title: Blame and behaviorism
+    summary: The refrigerator mother theory, and where ABA came from.
+    pause: Did either of your families carry ideas about autism from this era? What were they?
+  - slug: lesson-3
+    title: Labels, advocates, and who got missed
+    summary: How the DSM changed, how autistic people organized, and whose autism went unseen.
+    pause: Which labels have been used about you or someone you love? How do they sit with you now?
+  - slug: lesson-4
+    title: What to do with the history
+    summary: How the inheritance shows up between you, and what each of you can do about it.
+    pause: Which framework do you each tend to work from, the deficit one or the difference one? Has a fight ever exposed the gap?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: The picture you were handed
+      items:
+        - Expected autism to be obvious on sight
+        - Learned about autism mostly from movies, news, or fundraising campaigns
+        - Has used the word Asperger’s as an identity
+        - Still uses words like high-functioning or symptoms without thinking about it
+    - title: Family history
+      items:
+        - Went through ABA or another behavior program as a child
+        - Has a parent who was blamed, or blamed themselves, for a child’s autism
+        - Finds it hard to talk with family about childhood treatment
+        - Was diagnosed with something else first, like a behavior problem or anxiety
+    - title: Now
+      items:
+        - Feels grief or anger about this history
+        - Feels unsure whether childhood compliance was a real choice
+        - Is reading autistic writers to update their picture
+        - Has noticed the two of you working from different frameworks
+takeaways:
+  - The ideas you both hold about autism are recent, and they were built by specific people with specific goals.
+  - The deficit framework is the cultural default, which is why it feels like common sense.
+  - Naming harm in a family’s history is separate from blaming the people who acted in good faith.
+  - Updating your own picture is your work. If you’re autistic, settling how you feel about it takes as long as it takes.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What’s one idea about autism you held that you can now trace to a source?
+    - Is there a family conversation this history might change?
+    - What would you like to read or learn next?
+talk:
+  question: What were you told autism was before we met, and who told you?
+  note: Listen for where each of your pictures came from, without arguing about which one is right.
+closing: |
+  Next, [Module 4](../04/index.html) is about recognition: what happens when one of you finds the word for yourself as an adult, and how to reread your history together.

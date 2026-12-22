@@ -1,0 +1,61 @@
+time: About 30 to 45 minutes
+updated: 2026-12-22
+goals:
+  - Describe common autistic sensory differences, and the load they create.
+  - Recognize how sensory needs shape touch and intimacy.
+  - Map your home's sensory needs together.
+lessons:
+  - slug: lesson-1
+    title: Different sensory worlds
+    summary: Sensory profiles, the invisible load, and the shared home.
+    pause: What in your home is easy for one of you and hard for the other?
+  - slug: lesson-2
+    title: Touch, sex, and stimming
+    summary: Specific touch, sensory needs in sex, stimming, and bodies that change.
+    pause: What kind of touch works best for each of you?
+  - slug: lesson-3
+    title: Sharing a home
+    summary: The inside and outside experience, and I. and O.
+    pause: Which small household argument might actually be about sensory needs?
+  - slug: lesson-4
+    title: Designing your space
+    summary: What each of you can try, and tools for both.
+    pause: What one change at home would help most?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Senses
+      items:
+        - Notices sounds, lights, or smells others don’t
+        - Is worn out by the end of the day without knowing why
+        - Seeks out some sensations and avoids others
+        - Needs music, light, or noise to feel awake
+    - title: Touch
+      items:
+        - Loves some kinds of touch and can’t stand others
+        - Is startled or hurt by unexpected touch
+        - Feels lonely when touch is limited
+        - Finds it hard to talk about sensory needs during intimacy
+    - title: Home
+      items:
+        - Stims freely at home
+        - Has a home that feels full of rules
+        - Has had bickering that turned out to be about the senses
+        - Has noticed sensory needs change with illness or other body changes
+takeaways:
+  - Many autistic people carry a sensory load others can’t see.
+  - Touch is often specific, and that specificity comes from the nervous system.
+  - Talking about sensory needs in sex, in calm specific terms, can help both of you.
+  - A shared home works best when you design it together.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What does your home cost you, in sensory terms?
+    - What kind of touch do you want more of, or less of?
+    - What would you change first?
+talk:
+  question: What does each of us need from each room in our home?
+  note: Walk through the house together if that’s easier. Write down what each of you says.
+closing: |
+  Next, [Module 13](../13/index.html) looks at conflict: shutdown, meltdown, overwhelm, and repair that looks different.

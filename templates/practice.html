@@ -1,45 +1,53 @@
 {% extends "module_base.html" %}
 {% block main %}
-<header class="page-head" data-listen-read>
-  <p class="kicker">Module {{ m.number }} · Practice</p>
-  <h1>Practice scenarios</h1>
+<header class="page-head">
+  <p class="kicker">Module {{ m.number }} · Notice</p>
+  <h1>{{ data.practice.title }}</h1>
   <p class="lede">{{ data.practice.intro }}</p>
+  {% if data.practice.care %}<p>{{ data.practice.care }} <a href="{{ root }}support.html">Support right now</a> has people you can text or call.</p>{% endif %}
 </header>
-<div class="listen-row">
-{% include "_listen.html" %}
-</div>
-<div data-listen-read>
-
-{% for sc in data.practice.scenarios %}
-{% set si = loop.index %}
-<section class="scenario card" aria-labelledby="sc{{ si }}-h" data-scenario>
-  <p class="sc-k">Scenario {{ si }} of {{ data.practice.scenarios|length }}</p>
-  <h2 id="sc{{ si }}-h">{{ sc.title }}</h2>
-  <p class="sc-setup">{{ sc.setup }}</p>
-  <form class="question" data-question data-practice>
-    <fieldset>
-      <legend>What would you say or do next?</legend>
-      {% for o in sc.options %}
-      <label class="opt">
-        <input type="radio" name="sc{{ si }}" value="{{ loop.index0 }}" {% if o.best %}data-correct{% endif %}>
-        <span>{{ o.text }}</span>
-      </label>
-      {% endfor %}
-    </fieldset>
-    <button class="btn btn-small" type="submit">See feedback</button>
-    <div class="fb-wrap" aria-live="polite">
-      {% for o in sc.options %}
-      <p class="fb {% if o.best %}fb-right{% else %}fb-wrong{% endif %}" data-fb="{{ loop.index0 }}" hidden><strong>{% if o.best %}Strongest response.{% else %}Consider this.{% endif %}</strong> {{ o.feedback }}</p>
+{% if data.practice.guided %}
+<section class="card" aria-labelledby="gp-h">
+  <h2 id="gp-h">{{ data.practice.pick }}</h2>
+  <ul class="pick-list">{% for e in picks %}<li><a class="w-btn fam-{{ e.family|lower }}" href="{{ root }}atlas/{{ e.slug }}.html">{{ e.name }}</a></li>{% endfor %}</ul>
+</section>
+<section class="guided" aria-labelledby="gq-h">
+  <h2 id="gq-h">After you’ve looked</h2>
+  {% for q in data.practice.questions %}
+  <div class="rq"><label for="gq{{ loop.index }}"><span class="rq-n">{{ loop.index }}</span> {{ q }}</label>
+  <textarea id="gq{{ loop.index }}" rows="3" data-autosave="tn-notes-{{ mkey }}" data-field="try{{ loop.index }}"></textarea></div>
+  {% endfor %}
+  <p class="rq-status" aria-live="polite" data-autosave-status></p>
+</section>
+{% else %}
+<div class="sounds" data-sounds="{{ mkey }}" data-sounds-title="Module {{ m.number }}: {{ m.title }}">
+{% for g in data.practice.groups %}{% set gi = loop.index %}
+<section class="card" aria-labelledby="sg{{ gi }}">
+  <h2 id="sg{{ gi }}">{{ g.title }}</h2>
+  {% if g.lead %}<p class="audit-intro">{{ g.lead }}</p>{% endif %}
+  {% for it in g['items'] %}{% set ii = loop.index %}
+  <fieldset class="audit-item">
+    <legend>{{ it }}</legend>
+    <div class="audit-opts">
+      {% for o in g.opts %}
+      <label class="audit-opt"><input type="radio" name="s{{ gi }}-{{ ii }}" value="{{ o.v }}" data-head="{{ o.head }}" data-text="{% if g.combine %}{{ it }}: {{ o.label|lower }}{% else %}{{ it }}{% endif %}"> <span>{{ o.label }}</span></label>
       {% endfor %}
     </div>
-    <button class="linkish" type="button" data-show-all hidden>Show feedback for every option</button>
-  </form>
+  </fieldset>
+  {% endfor %}
 </section>
 {% endfor %}
-
-<div class="complete-row">
-  <button class="btn btn-primary" type="button" data-complete="{{ mkey }}/practice">Mark practice complete</button>
-  <p class="complete-msg" aria-live="polite"></p>
+<section class="card sounds-sum" aria-labelledby="ss-h">
+  <h2 id="ss-h">What you marked</h2>
+  <div data-sounds-out><p>Nothing yet. What you mark will show up here as you go.</p></div>
+  <p class="muted">These also appear on <a href="{{ root }}my-map.html">My map</a>, where you can copy them.</p>
+  <button type="button" class="btn btn-small btn-ghost" data-sounds-clear>Clear these answers</button>
+  <p class="rq-status" aria-live="polite" data-sounds-status></p>
+</section>
 </div>
+{% endif %}
+<div class="complete-row">
+  <button class="btn btn-primary" type="button" data-complete="{{ mkey }}/practice">Mark this step complete</button>
+  <p class="complete-msg" aria-live="polite"></p>
 </div>
 {% endblock %}

@@ -1,0 +1,61 @@
+time: About 35 to 50 minutes
+updated: 2026-12-22
+goals:
+  - Explain why explicit frameworks help autistic and allistic couples.
+  - Build a needs map, and connect it to your signals.
+  - Set a regular time to renegotiate.
+lessons:
+  - slug: lesson-1
+    title: Building it on purpose
+    summary: Why explicit frameworks work, and the needs map.
+    pause: Which area of your needs map feels most urgent?
+  - slug: lesson-2
+    title: Signals and renegotiation
+    summary: Signals, renegotiation, no scorekeeping, and getting help.
+    pause: How often would you like to check in on how things are working?
+  - slug: lesson-3
+    title: A framework in practice
+    summary: The inside and outside experience, and B. and F., later.
+    pause: What would be the first entry on your needs map?
+  - slug: lesson-4
+    title: Your needs map
+    summary: What each of you can try, tools for both, and Our needs map.
+    pause: When will you have your first check-in?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Frameworks
+      items:
+        - Finds written agreements a relief
+        - Worries that needing a list means something is wrong
+        - Has been in a relationship with explicit agreements before
+        - Keeps track of who gave what
+    - title: Change
+      items:
+        - Needs have changed since the relationship started
+        - Has had illness or a life change reshape the relationship
+        - Would rather check in regularly than wait for a problem
+        - Finds renegotiating stressful
+    - title: Help
+      items:
+        - Has tried couples therapy
+        - Has felt like the problem in therapy
+        - Would want a therapist who understands both neurologies
+        - Would prefer to work on this on their own first
+takeaways:
+  - Explicit frameworks work better for autistic and allistic couples than unspoken ones.
+  - A needs map and signals take the guesswork out of hard moments.
+  - Build renegotiation into the framework from the start.
+  - Support each other’s needs without keeping score.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What’s one need you’ve never said out loud?
+    - What would a good check-in look like for the two of you?
+    - What do you want your framework to protect most?
+talk:
+  question: What’s one need each of us has that we could start meeting this week?
+  note: Pick one need from each of you. Write them in Our needs map in Lesson 4.
+closing: |
+  Next, [Module 16](../16/index.html) looks honestly at what to do when it isn’t working.

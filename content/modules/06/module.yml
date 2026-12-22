@@ -1,0 +1,61 @@
+time: About 30 to 45 minutes
+updated: 2026-12-22
+goals:
+  - Explain alexithymia, and how it differs from not having feelings.
+  - Recognize love shown through action as well as words.
+  - Start a shared emotional vocabulary.
+lessons:
+  - slug: lesson-1
+    title: A feeling without a label
+    summary: What alexithymia is, why the signal gets lost, and what it looks like at home.
+    pause: When one of you is asked “How do you feel?”, what usually happens next?
+  - slug: lesson-2
+    title: Two kinds of expression
+    summary: The inside and outside experience, and love in words and in action.
+    pause: What’s something the other person did that might have been love you didn’t recognize at the time?
+  - slug: lesson-3
+    title: Misread as avoidance
+    summary: Alexithymia and gender identity, and L. and P.
+    pause: Has either of you been described with a label, like avoidant or cold, that might fit alexithymia better?
+  - slug: lesson-4
+    title: Building a shared vocabulary
+    summary: What each of you can try, and tools for both.
+    pause: What would you like your shared emotional words to be? Numbers, colors, weather, something else?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Naming feelings
+      items:
+        - Answers “How do you feel?” with what happened
+        - Says “I don’t know” and means it
+        - Understands a feeling days after it happened
+        - Notices a feeling first as a body problem, like a headache
+    - title: Showing love
+      items:
+        - Shows love mostly through actions
+        - Needs to hear love said in words
+        - Has felt like they were reaching for someone behind a wall
+        - Has felt devoted and been told they seem cold
+    - title: Body signals
+      items:
+        - Misses hunger, pain, or illness until it’s strong
+        - Says “I’m fine” when physically unwell
+        - Finds body signals hard to tell apart from feelings
+        - Has had a hard time sorting out what they feel about their gender
+takeaways:
+  - Alexithymia is difficulty naming feelings. The feelings are still there.
+  - Love in action and love in words both count.
+  - Easier questions and more time get better answers.
+  - A shared emotional vocabulary has to be built on purpose, and it can be your own.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What does alexithymia, or its absence, look like in you?
+    - What’s one way the other person shows love that you’d like to notice more?
+    - What’s one word or signal you’d like to add to your shared vocabulary?
+talk:
+  question: How do you show me you love me, when you don’t say it?
+  note: The listener writes down the answers. Most couples find the list is longer than either of them expected.
+closing: |
+  Next, [Module 7](../07/index.html) looks at masking: the work many autistic people do to seem readable, what it costs, and what happens when it comes off at home.

@@ -1,0 +1,61 @@
+time: About 35 to 50 minutes
+updated: 2026-12-22
+goals:
+  - Describe the difference between face-value and layered communication.
+  - Recognize how directness, tone, pauses, and infodumping read in each system.
+  - Use one tool to catch a mistranslation while it’s happening.
+lessons:
+  - slug: lesson-1
+    title: Two complete systems
+    summary: Words at face value, layered meaning, and what directness means to each of you.
+    pause: Think of a recent “It’s fine” or similar phrase between you. What did it mean when it was said, and how was it heard?
+  - slug: lesson-2
+    title: Tone, timing, and infodumping
+    summary: Faces and voices, unspoken scripts, pauses, and sharing as affection.
+    pause: When one of you goes quiet in the middle of a conversation, what is usually happening?
+  - slug: lesson-3
+    title: The same conversation, twice
+    summary: What each side experiences, and A. and S.’s Saturday morning.
+    pause: Which side of A. and S.’s Saturday felt more familiar to you?
+  - slug: lesson-4
+    title: Catching it in the moment
+    summary: What each of you can try, and tools for both.
+    pause: What phrase could the two of you use to mean “I think we just mistranslated”?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: How words work
+      items:
+        - Says exactly what they mean, and expects the same
+        - Hints at what they want instead of asking outright
+        - Softens hard things so they won’t hurt
+        - Gets called blunt or rude when trying to be honest
+    - title: Tone and timing
+      items:
+        - Trusts the tone of voice more than the words
+        - Needs time to think before answering
+        - Fills silences quickly
+        - Loses the thread when interrupted
+    - title: Sharing
+      items:
+        - Shows affection by sharing a lot about a favorite topic
+        - Finds long explanations hard to follow when tired
+        - Has said “I made it obvious” after a misunderstanding
+        - Has said “You never told me” after a misunderstanding
+takeaways:
+  - You’re each fluent in a different system. Each one makes sense on its own terms.
+  - Directness, tone, pauses, and infodumping mean different things in each system.
+  - Put requests in the words, and ask about the layer.
+  - When a conversation goes sideways, look for the moment the systems split.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What’s a message you’ve sent that you now think didn’t arrive?
+    - What’s a message from the other person you might have missed?
+    - Which tool from this module would you most like to try this week?
+talk:
+  question: Pick one recent misunderstanding. What did you mean, and what did you hear?
+  note: Each of you tells your side without interruption. Then look together for the moment the meanings split.
+closing: |
+  Next, [Module 6](../06/index.html) goes underneath the words, to alexithymia: what happens when a feeling is real and the words for it are out of reach.

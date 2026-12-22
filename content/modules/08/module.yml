@@ -1,0 +1,61 @@
+time: About 30 to 45 minutes
+updated: 2026-12-22
+goals:
+  - Recognize the forms autistic love often takes.
+  - Name the ways each of you shows and receives love.
+  - Start a translation guide for the two of you.
+lessons:
+  - slug: lesson-1
+    title: A first language of love
+    summary: What the love languages idea misses, and love as attention and loyalty.
+    pause: What’s something the other person noticed about you that surprised you?
+  - slug: lesson-2
+    title: Care, space, and legibility
+    summary: Practical care, respecting autonomy, and why these are hard to read.
+    pause: Has either of you given space as love and had it read as distance?
+  - slug: lesson-3
+    title: Love that doesn’t announce itself
+    summary: The inside and outside experience, and E. and T.
+    pause: What would be on your list of the ways the other person has shown love?
+  - slug: lesson-4
+    title: A translation guide
+    summary: What each of you can try, and tools for both.
+    pause: What’s one way you’d like to be loved that the other person might not know about?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Showing love
+      items:
+        - Remembers small details about the people they love
+        - Shows love by solving problems
+        - Shows love by giving space
+        - Shows love by being reliable and the same every day
+    - title: Receiving love
+      items:
+        - Needs to hear love said in words
+        - Feels most loved when someone checks in often
+        - Feels most loved when trusted to handle things alone
+        - Feels most loved when someone shares their interests
+    - title: Misreadings
+      items:
+        - Has been told they don’t seem to care, while caring a lot
+        - Has wondered whether a partner still loves them
+        - Has performed love in the expected way, and found it tiring
+        - Has realized something was love only later
+takeaways:
+  - Attention, loyalty, practical care, giving space, and consistency are all ways of loving.
+  - They’re hard to read because they don’t come labeled.
+  - Narrate sometimes, and ask for what you need in words.
+  - A shared translation guide helps both of you count the love that’s already there.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What’s your first language of love?
+    - What’s something the other person does that you now think might be love?
+    - What would you like more of, and how could you ask for it?
+talk:
+  question: What makes you feel most loved by me?
+  note: Each of you answers, and the other writes it down without arguing. Compare your lists with what you guessed.
+closing: |
+  Next, [Module 9](../09/index.html) looks at attachment: how autistic people come to trust, and what gets mistaken for avoidance.

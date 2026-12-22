@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Printable safety plan · {{ site.title }}{% endblock %}
+{% block body %}
+<main id="main" class="reading">
+  <div class="no-print">
+  <header class="page-head">
+    <h1>Printable safety plan</h1>
+    <p class="lede">A blank plan to print and fill in by hand.</p>
+  </header>
+  <div class="prose">
+    <p><b>If you’re thinking about suicide or hurting yourself, call or text 988 now.</b> <a href="support.html">Support right now</a> has more options. The plan can wait.</p>
+    <h2>Before you print</h2>
+    <ul>
+      <li>Fill it in on a calm day if you can. You can do it alone, or with a therapist or someone else you trust.</li>
+      <li>Skip anything that’s too hard, and come back to it later. A plan with a few lines filled in still helps.</li>
+      <li>Use your own words. Drawings and symbols are fine.</li>
+      <li>You can’t type into this page, so nothing is saved here. Once it’s filled in, the paper will hold private details. Keep it somewhere private that you can still reach quickly.</li>
+      <li>This plan is educational. It doesn’t replace care from a professional.</li>
+    </ul>
+    <p><button type="button" class="btn btn-primary" data-print hidden>Print the plan</button></p>
+    <p class="muted">If the button does nothing, use your browser’s Print command.</p>
+  </div>
+  </div>
+  <div class="plan">
+  {% for page in plan %}
+  <section class="plan-page" aria-labelledby="pp{{ loop.index }}">
+    <h2 id="pp{{ loop.index }}">{% if loop.first %}My safety plan: {{ page.title|lower }}{% else %}{{ page.title }}{% endif %}</h2>
+    {% for s in page.parts %}
+    <div class="plan-part">
+      <h3>{{ s.h }}</h3>
+      {% if s.hint %}<p>{{ s.hint }}</p>{% endif %}
+      {% for _ in range(s.lines or 0) %}<div class="plan-line" aria-hidden="true"></div>{% endfor %}
+      {% if s.rows %}{% for n in range(s.times or 1) %}
+      <ul class="plan-rows{% if s.times %} plan-person{% endif %}"{% if s.times %} aria-label="Person {{ n + 1 }}"{% endif %}>{% for r in s.rows %}<li><span>{{ r }}</span></li>{% endfor %}</ul>
+      {% endfor %}{% endif %}
+      {% if s.print %}<ul class="plan-print">{% for r in s.print %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endfor %}
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,61 @@
+time: About 30 to 45 minutes
+updated: 2026-12-22
+goals:
+  - Explain what calibration means, and how it can differ between you.
+  - Recognize when either of you might be missing the other's distress.
+  - Build a shared scale for distress and urgency.
+lessons:
+  - slug: lesson-1
+    title: Two different scales
+    summary: What calibration is, and how autistic and allistic scales tend to differ.
+    pause: What’s something that rates very differently on each of your scales?
+  - slug: lesson-2
+    title: When the scales don't match
+    summary: Mutual dismissal, when the gap causes harm, health, and children.
+    pause: Has either of you missed the other’s distress?
+  - slug: lesson-3
+    title: Two missed signals
+    summary: The inside and outside experience, and Q. and Z.
+    pause: How would the other person know you were at a nine?
+  - slug: lesson-4
+    title: A shared scale
+    summary: What each of you can try, and tools for both.
+    pause: What should each number on your shared scale mean?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Scales
+      items:
+        - Has been told they overreact to small things
+        - Has been told they underreact to big things
+        - Looks calm when very upset inside
+        - Shows distress clearly in face and voice
+    - title: Missed signals
+      items:
+        - Has missed a partner’s distress and learned about it later
+        - Has felt unseen in a moment of real need
+        - Believes “I’m fine” when someone says it
+        - Responds to a crisis by making a plan
+    - title: Health
+      items:
+        - Misses or downplays pain and symptoms
+        - Has had pain dismissed by a doctor
+        - Worries a lot about a partner’s health
+        - Disagrees with a partner about how serious things are with the kids
+takeaways:
+  - Calibration is your internal scale for distress and urgency, and yours may differ.
+  - Both of you can be right about the upset and wrong about the reason.
+  - A number said out loud gets through when faces and voices don’t.
+  - Agree on a crisis word, and always respond to it.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What’s at the top of your scale that might be lower on the other person’s?
+    - When have you felt unseen in distress?
+    - What would you want the other person to do at a seven?
+talk:
+  question: What does each number from one to ten mean for each of us, and what should the other person do?
+  note: Start with three points on the scale (a three, a six, a nine) and fill in the rest later. You can save your crisis word in Our signals in Module 10.
+closing: |
+  That’s the end of Part 4. Part 5 puts it all together, starting with a shared framework in [Module 15](../15/index.html).

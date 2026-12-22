@@ -1,314 +1,86 @@
-"""Build the Two Neurologies course site into _site/.
+"""Build the Two Neurologies course into _site/.
 
     python build.py            # build
     python build.py --serve    # build, then serve at http://localhost:8000
 
-Content lives in content/. Every link in the output is relative, so the site works
-on GitHub Pages under any repository name and when opened from a folder.
+Content lives in content/. Every link in the output is relative.
 """
-import datetime
-import json
-import math
-import random
-import re
-import shutil
-import sys
+import json, re, shutil, sys
 from pathlib import Path
 
 import markdown
 import yaml
-import sys as _sys
-_sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
-import narration  # noqa: E402
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-sys.path.insert(0, str(Path(__file__).parent / "tools"))
-from screens import split_screens  # noqa: E402
-
 ROOT = Path(__file__).parent
-CONTENT = ROOT / "content"
-OUT = ROOT / "_site"
+sys.path.insert(0, str(ROOT / "tools"))
+import narration  # noqa: E402
+import screens  # noqa: E402
+import search_index  # noqa: E402
 
-env = Environment(loader=FileSystemLoader(ROOT / "templates"),
-                  autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
-
-MD_EXT = ["tables", "admonition", "attr_list", "md_in_html", "sane_lists",
-          "toc", "smarty"]
-# smarty curls any straight quotes typed in the editor; dashes and ellipses are left as written
-MD_CFG = {"toc": {"permalink": False, "toc_depth": "2-3"},
-          "smarty": {"smart_dashes": False, "smart_ellipses": False, "smart_angled_quotes": False}}
-
-
-def label_cells(html):
-    """In tables with three or more columns, give each cell after the first a data-label
-    from its column header, so phones (where the header row is hidden) still say which
-    column a value belongs to."""
-    def one(m):
-        t = m.group(0)
-        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", t, re.S)]
-        if len(heads) < 3:
-            return t
-
-        def row(r):
-            i = iter(range(len(heads)))
-            def cell(c):
-                k = next(i, None)
-                if not k:
-                    return c.group(0)
-                return c.group(0).replace("<td", f'<td data-label="{heads[k]}"', 1)
-            return re.sub(r"<td[^>]*>", cell, r.group(0))
-        return re.sub(r"<tr>.*?</tr>", row, t, flags=re.S)
-    return re.sub(r"<table>.*?</table>", one, html, flags=re.S)
-
-
-def md(text, chapter=None, root=""):
-    html = markdown.markdown(text, extensions=MD_EXT, extension_configs=MD_CFG)
-    return link_chapters(label_cells(html), chapter, root)
-
-
-def md_inline(text):
-    html = markdown.markdown(text)
-    return re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S)
-
-
-env.filters["md"] = lambda t: markdown.markdown(t or "")
-env.filters["mdi"] = md_inline
-
-LIVE = set()
-
-
-def link_chapters(html, current=None, root=""):
-    """Link 'Module 4' and 'Modules 4 and 5' to their module pages."""
-    parts = re.split(r"(<[^>]+>)", html)
-    depth_a = 0
-    pat = re.compile(r"\b(Modules?)\s+(\d+(?:\s*(?:,|and|–|-)\s*\d+)*)")
-
-    def num_link(n):
-        n = int(n)
-        if n == current or not 1 <= n <= len(MOD_TITLES):
-            return str(n)
-        return f'<a class="xref" href="{root}modules/{n:02d}/index.html">{n}</a>'
-
-    def repl(m):
-        nums = re.sub(r"\d+", lambda d: num_link(d.group()), m.group(2))
-        return f"{m.group(1)} {nums}"
-
-    for i, p in enumerate(parts):
-        if p.startswith("<a ") or p == "<a>":
-            depth_a += 1
-        elif p == "</a>":
-            depth_a -= 1
-        elif not p.startswith("<") and depth_a == 0:
-            parts[i] = pat.sub(repl, p)
-    return "".join(parts)
-
-
-def hero_svg():
-    """Hero picture: four comic panels (two speech bubbles that each hold a question mark, for the double empathy
-    problem; headphones, for solitude; a weekly calendar with checked days, for routine; a starburst that says
-    BOTH WAYS). Pop art style to match creativemodecounseling.com."""
-    K, C, Y = "#141414", "#FFF8E7", "#FFD83B"
-    def panel(x, y, rot, cx, cy, color):
-        return (f'<g transform="rotate({rot} {cx} {cy})"><rect x="{x + 8}" y="{y + 8}" width="270" height="210" fill="{K}"/>'
-                f'<rect x="{x}" y="{y}" width="270" height="210" fill="{color}" stroke="{K}" stroke-width="5"/>'
-                f'<rect x="{x}" y="{y}" width="270" height="210" fill="url(#hero-dots)"/>')
-    font = 'font-family="Bangers, Impact, sans-serif" letter-spacing="1.5"'
-    left = "M52,48 H148 Q160,48 160,60 V116 Q160,128 148,128 H92 L64,154 L70,128 H52 Q40,128 40,116 V60 Q40,48 52,48 Z"
-    right = "M162,94 H258 Q270,94 270,106 V162 Q270,174 258,174 H240 L246,200 L218,174 H162 Q150,174 150,162 V106 Q150,94 162,94 Z"
-    burst = "529.0,367.7 485.2,375.1 505.5,414.7 465.7,394.9 458.9,438.9 438.3,399.5 406.9,431.0 413.4,387.0 369.5,394.1 400.6,362.4 361.0,342.3 404.8,334.9 384.5,295.3 424.3,315.1 431.1,271.1 451.7,310.5 483.1,279.0 476.6,323.0 520.5,315.9 489.4,347.6"
-    cells = "".join(f'<rect x="{84 + 50 * i}" y="{334 + 42 * j}" width="40" height="32" fill="{C}" stroke="{K}" stroke-width="3"/>'
-                     for j in range(2) for i in range(3))
-    checks = "".join(f'<path d="M{x},{y} l8,9 l16,-18" fill="none" stroke="{K}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-                     for x, y in ((92, 352), (142, 352), (92, 394)))
-    return ('<svg viewBox="0 0 600 480" role="img" aria-labelledby="hero-svg-t" preserveAspectRatio="xMidYMid meet">'
-        '<title id="hero-svg-t">Four comic panels: two speech bubbles that each hold a question mark, a pair of headphones, a weekly calendar with checked days, and a starburst that says both ways</title>'
-        f'<defs><pattern id="hero-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6.0" cy="6.0" r="2.4" fill="{K}" opacity="0.22"/></pattern></defs>'
-        # 1. two speech bubbles, a question in each
-        + panel(20, 20, -2, 155, 125, "#19B8C9")
-        + f'<path d="{left}" transform="translate(5 5)" fill="{K}"/><path d="{left}" fill="{C}" stroke="{K}" stroke-width="5" stroke-linejoin="round"/>'
-        f'<path d="{right}" transform="translate(5 5)" fill="{K}"/><path d="{right}" fill="{Y}" stroke="{K}" stroke-width="5" stroke-linejoin="round"/>'
-        f'<text x="100" y="110" text-anchor="middle" {font} font-size="60" fill="{K}">?</text>'
-        f'<text x="210" y="156" text-anchor="middle" {font} font-size="60" fill="{K}">?</text></g>'
-        # 2. headphones
-        + panel(310, 20, 1.5, 445, 125, "#FF4FA3")
-        + f'<path d="M393,150 Q393,58 445,58 Q497,58 497,150" fill="none" stroke="{K}" stroke-width="20" stroke-linecap="round"/>'
-        f'<path d="M393,150 Q393,58 445,58 Q497,58 497,150" fill="none" stroke="{C}" stroke-width="10" stroke-linecap="round"/>'
-        f'<rect x="368" y="126" width="40" height="70" rx="14" fill="{Y}" stroke="{K}" stroke-width="5"/>'
-        f'<rect x="482" y="126" width="40" height="70" rx="14" fill="{Y}" stroke="{K}" stroke-width="5"/>'
-        f'<path d="M430,150 h30 M436,170 h18" stroke="{K}" stroke-width="5" stroke-linecap="round"/></g>'
-        # 3. weekly calendar
-        + panel(20, 250, 1, 155, 355, Y)
-        + f'<rect x="72" y="284" width="166" height="136" fill="{C}" stroke="{K}" stroke-width="5"/>'
-        f'<rect x="72" y="284" width="166" height="38" fill="#FF4FA3" stroke="{K}" stroke-width="5"/>'
-        f'<path d="M108,272 v24 M202,272 v24" stroke="{K}" stroke-width="7" stroke-linecap="round"/>'
-        + cells + checks + '</g>'
-        # 4. both ways
-        + panel(310, 250, -1.5, 445, 355, "#7B4AE2")
-        + f'<polygon points="{burst}" transform="translate(6 6)" fill="{K}"/>'
-        f'<polygon points="{burst}" fill="{Y}" stroke="{K}" stroke-width="6" stroke-linejoin="round"/>'
-        f'<g transform="rotate(-8 445 355)" {font} text-anchor="middle" fill="{K}">'
-        '<text x="445" y="350" font-size="38">BOTH</text><text x="445" y="388" font-size="38">WAYS!</text></g></g>'
-        '</svg>')
-
-
-def smart(s):
-    """Curly quotes for hand-written YAML text."""
-    s = re.sub(r'(^|[\s(\[—])"', "\\1\u201c", s)
-    s = s.replace('"', "\u201d")
-    s = re.sub(r"(^|[\s(\[—“])'", "\\1\u2018", s)
-    return s.replace("'", "\u2019")
-
-
-def smarten(obj):
-    if isinstance(obj, str):
-        return smart(obj)
-    if isinstance(obj, list):
-        return [smarten(x) for x in obj]
-    if isinstance(obj, dict):
-        return {k: (v if k == "slug" else smarten(v)) for k, v in obj.items()}
-    return obj
-
-
-def write(rel, html):
-    dest = OUT / rel
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(html, encoding="utf-8")
-
-
-NARRATION = {}                     # audio id -> text to speak (see tools/narration.py)
-LISTEN_REGIONS = {"lesson.html": "[data-screen]", "module_index.html": "[data-listen-read]", "page.html": "[data-listen-read]",
-                  "practice.html": "[data-listen-read]", "check.html": "[data-listen-read]", "wrapup.html": "[data-listen-read]"}
-
-
+screens.MIN_WORDS = 26          # these lessons are short, so each heading gets its own screen
+CONTENT, OUT = ROOT / "content", ROOT / "_site"
 SITE_URL = "https://neurologies.creativemodecounseling.com/"
-TOOL_PAGES = [  # (file in content/pages, title, kicker, page id)
-]
-CAPSTONE_TITLE = "Capstone Case"  # change when the capstone client has a name
-SITEMAP = []   # pages search engines should index, collected as they render
-# While True, every page gets noindex and the sitemap is empty, so search engines drop the course.
-# Crawling stays allowed: search engines have to read a page to see its noindex tag.
-# Set to False when Cort's LLPC is issued and the course is ready to be found.
-HIDE_FROM_SEARCH = True
-# The footer's About the author link goes to Cort's practice site. Keep False until the LLPC is issued:
-# that page describes him as an LLPC.
-SHOW_AUTHOR_LINK = False
-AUTHOR_URL = "https://creativemodecounseling.com/about.html"
-CAPSTONE_MINUTES = (45, 60)  # keep in step with the time line in content/pages/capstone.md
+HIDE_FROM_SEARCH = True         # set to False when Cort is ready for search engines
+SHOW_AUTHOR_LINK = False        # off until Cort asks for it
 
-PAGE_DESCRIPTIONS = {
-    "start-here.html": "What Two Neurologies covers, who it's for, how it handles language and evidence, and how to use the modules, reading settings, and saved progress.",
-    "index.html": "A self-paced course for therapists on autistic clients and their relationships, from partners and friends to family, work, and therapy itself.",
-    "capstone.html": "A capstone case for therapists: one autistic client followed through about a year of therapy, with questions at each stage and sample responses drawn from the course.",
-    "final-assessment.html": "The Two Neurologies final assessment: 42 questions across all 21 modules on autistic clients and their relationships.",
-    "accessibility.html": "How Two Neurologies is built and tested for accessibility, its known limitations, and how to report a barrier.",
-    "glossary.html": "Key terms for therapists working with autistic clients, with definitions, practice context, and links to the modules that cover each one.",
-    "progress.html": "Your progress through Two Neurologies, saved in this browser, with options to save it to a file or move it to another device.",
-    "search.html": "Search every lesson and the glossary of Two Neurologies.",
-    "references.html": "Every source cited in Two Neurologies in one alphabetical list, with links to the modules that cite each one.",
-}
-STEP_DESC = {
-    "practice.html": "Practice scenarios for Module {n}: {t}. Choose a response and see why it works or doesn’t.",
-    "check.html": "Knowledge check for Module {n}: {t}. Ten questions with explanations; 80% to pass.",
-    "wrap-up.html": "Takeaways, reflection questions, and a return to the opening case for Module {n}: {t}.",
-    "audit.html": "The self-assessment step for Module {n}: {t}.",
+env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
+                  trim_blocks=True, lstrip_blocks=True)
+env.globals["show_author_link"] = SHOW_AUTHOR_LINK
+MD_EXT = ["tables", "admonition", "attr_list", "md_in_html", "sane_lists", "toc"]
+NARRATION = {}
+LISTEN = {"lesson.html": "[data-screen]", "entry.html": "[data-screen]",
+          "module_index.html": "[data-listen-read]", "page.html": "[data-listen-read]"}
+DESCRIPTIONS = {
+    "index.html": "A self-paced course for autistic and allistic partners on the friction between two neurologies, with short lessons, private notes, and tools you can use together.",
+    "safety-plan.html": "A blank safety plan to print and fill in by hand.",
+    "support.html": "Crisis lines and relationship-safety resources you can text, call, or chat with.",
 }
 
-
-def describe(rel, ctx):
-    if ctx.get("description"):
-        return ctx["description"]
-    if rel in PAGE_DESCRIPTIONS:
-        return PAGE_DESCRIPTIONS[rel]
-    m = ctx.get("m")
-    name = rel.rsplit("/", 1)[-1]
-    if m is not None:
-        n, t = m["number"], m["title"]
-        les = ctx.get("les")
-        if les is not None and les.get("summary"):
-            return f"Lesson {n}.{les['slug'].split('-')[-1]}: {les['summary']} Part of Module {n}, {t}."
-        if name in STEP_DESC:
-            return STEP_DESC[name].format(n=n, t=t)
-        if name == "index.html":
-            return f"Module {n} of Two Neurologies: {t}. {m.get('subtitle', '')}".strip()
-    if rel.startswith("parts/") and ctx.get("title"):
-        return f"{ctx['title']}: an introduction to this part of Two Neurologies."
-    return None
+# small notebooks inside lessons; entries are kept in the browser as tn-log-<key> and shown on My map
+# (key, title, add label, intro, fields, where it lives for My map)
+LOGS = {
+    "reread": dict(title="Our reread planner", add="Add to the planner", where="modules/04/lesson-5.html",
+                   intro="Add a moment you want to revisit together. Only the first box is needed.",
+                   fields=[("a", "The moment or topic", "the New Year’s party, 2019"), ("b", "When we’ll talk about it", "Sunday, 9 to 10:30"), ("c", "What I want the other person to know", "")]),
+    "signals": dict(title="Our signals", add="Add this signal", where="modules/10/lesson-4.html",
+                    intro="Save a signal you've agreed on, or one you'd like to suggest. Only the first box is needed.",
+                    fields=[("a", "The signal", "a word, a text, an object on the table"), ("b", "What it means", ""), ("c", "What I'd like the other person to do", "")]),
+    "conflict": dict(title="Our conflict plan", add="Add to the plan", where="modules/13/lesson-4.html",
+                      intro="Each of you can add your own part. Only the first box is needed.",
+                      fields=[("a", "When I start to get overloaded, I notice", "my words slow down"), ("b", "What I need when that happens", "a pause, and to write my side"), ("c", "How I'll come back to it", "within a day, in our shared note")]),
+    "needs": dict(title="Our needs map", add="Add to the map", where="modules/15/lesson-4.html",
+                  intro="Add one need at a time. Only the first box is needed.",
+                  fields=[("a", "What I need", "warning before plans change"), ("b", "Area", "routine, solitude, conflict, sensory, love"), ("c", "What meeting it looks like", "a text the day before")]),
+}
 
 
-def link_urls(html):
-    """Make the bare URLs and DOIs in reference lists clickable (opening in the same tab)."""
-    def rep(m):
-        url = m.group(1)
-        tail = ""
-        while url and url[-1] in ".,;)":
-            tail = url[-1] + tail
-            url = url[:-1]
-        return f'<a href="{url}">{url}</a>{tail}'
-    return re.sub(r'(?<!href=")(?<!">)(https?://[^\s<"]+)', rep, html)
+def md(text):
+    return markdown.markdown(text, extensions=MD_EXT, extension_configs={"toc": {"toc_depth": "2-3"}})
 
 
-MOD_TITLES = {}  # module number -> title, for the references page
-ALL_REFS = {}  # every reference entry across modules, keyed by DOI or normalized text
+def inline(text):
+    return re.sub(r"^<p>(.*)</p>$", r"\1", markdown.markdown(text).strip(), flags=re.S)
 
 
-def render_references():
-    """One alphabetical page of every source the modules cite, with the modules that cite it."""
-    import unicodedata
-
-    def sort_key(text):
-        plain = unicodedata.normalize("NFKD", re.sub(r"[*_]", "", text)).encode("ascii", "ignore").decode()
-        return plain.lower()
-
-    groups = {}
-    for r in sorted(ALL_REFS.values(), key=lambda r: sort_key(r["text"])):
-        first = sort_key(r["text"])[:1].upper()
-        groups.setdefault(first if first.isalpha() else "#", []).append(r)
-    total = len(ALL_REFS)
-    intro = (f"This page lists all {total} sources cited across Two Neurologies' live modules, in alphabetical order. "
-             "Each entry links to the modules that cite it. Each module's own reference list is on its wrap-up page.")
-    lines = ["Jump to: " + " · ".join(f"[{L}](#refs-{L.lower()})" for L in groups), ""]
-    for L, items in groups.items():
-        lines.append(f"## {L} {{#refs-{L.lower()}}}")
-        lines.append("")
-        for r in items:
-            ks = sorted(r["modules"])
-            links = [f'<a href="modules/{k:02d}/index.html">Module {k}: {MOD_TITLES[k]}</a>' for k in ks]
-            joined = links[0] if len(links) == 1 else (" and ".join(links) if len(links) == 2 else ", ".join(links[:-1]) + ", and " + links[-1])
-            lines.append(r["text"])
-            lines.append("")
-            lines.append(f"<span class=\"ref-cited\">Cited in {joined}.</span>")
-            lines.append("")
-    # The list sits in .refs-page so the narration player skips it, like each module's reference list.
-    body = md(intro, root="") + '<div class="refs-page">' + link_urls(md("\n".join(lines), root="")) + "</div>"
-    render("page.html", "references.html", title="References", kicker="Reference", body=body, page_id="tool-references")
+def reading(text):
+    n = len(text.split())
+    lo, hi = max(1, round(n / 220)), max(2, round(n / 130))
+    return f"{lo} to {hi}"
 
 
 def render(template, rel, **ctx):
-    depth = rel.count("/")
-    root = "../" * depth
-    ctx.setdefault("root", root)
+    ctx.setdefault("root", "../" * rel.count("/"))
     ctx.setdefault("page_url", SITE_URL + ("" if rel == "index.html" else rel))
-    ctx["description"] = describe(rel, ctx)
+    ctx.setdefault("description", DESCRIPTIONS.get(rel))
     ctx.setdefault("noindex", HIDE_FROM_SEARCH or rel in ("404.html", "search.html") or template == "stub.html")
-    if not ctx["noindex"]:
-        SITEMAP.append(ctx["page_url"])
     html = env.get_template(template).render(**ctx)
-    if template in LISTEN_REGIONS:
-        html, needed = narration.annotate(html, LISTEN_REGIONS[template])
-        NARRATION.update(needed)
-    write(rel, html)
-
-
-def reading_minutes(text):
-    """Minutes for one screen, at an unhurried 150 words a minute."""
-    return max(1, round(len(text.split()) / 150))
-
-
-def reading_range(text):
-    """A lesson's reading time as a range: a quick reader (220 wpm) to a careful one or listening (130 wpm)."""
-    n = len(text.split())
-    lo, hi = max(1, round(n / 220)), max(2, round(n / 130))
-    return f"{lo} to {hi}" if hi > lo else str(lo)
+    if template in LISTEN:
+        html, need = narration.annotate(html, LISTEN[template])
+        NARRATION.update(need)
+    p = OUT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(html, encoding="utf-8")
 
 
 def build():
@@ -318,219 +90,95 @@ def build():
     shutil.copytree(ROOT / "assets", OUT / "assets")
     shutil.copy(ROOT / "assets/img/favicon.ico", OUT / "favicon.ico")
     (OUT / ".nojekyll").write_text("")
-
     cur = yaml.safe_load((CONTENT / "curriculum.yml").read_text(encoding="utf-8"))
-    site = cur["site"]
-    env.globals["site"] = site
-    env.globals["site_url"] = SITE_URL
-    env.globals["author_url"] = AUTHOR_URL if SHOW_AUTHOR_LINK else None
-    modules = {}
+    env.globals.update(site=cur["site"], parts=cur["parts"])
+    modules = []
     for part in cur["parts"]:
         for m in part["modules"]:
-            m["part"] = part
-            m["slug"] = f"{m['number']:02d}"
-            modules[m["number"]] = m
-            MOD_TITLES[m["number"]] = m["title"]
-            if m.get("live"):
-                LIVE.add(m["number"])
-    env.globals["parts"] = cur["parts"]
+            m.update(part=part, slug=f"{m['number']:02d}")
+            modules.append(m)
 
-    # Home, author's note, part intros, glossary
-    render("home.html", "index.html", hero=hero_svg(), page_id="home")
-    def opt(name):
-        f = CONTENT / name
-        return f if f.exists() else None
-    def course_hours():
-        lo, hi = CAPSTONE_MINUTES if opt("pages/capstone.md") else (0, 0)
-        for f in sorted((CONTENT / "modules").glob("*/module.yml")):
-            nums = [int(x) for x in re.findall(r"\d+", yaml.safe_load(f.read_text(encoding="utf-8"))["time"])[:2]]
-            lo, hi = lo + nums[0], hi + nums[1]
-        return f"about {lo // 60} to {math.ceil(hi / 60)} hours"
-    if opt("pages/start-here.md"):
-        render("page.html", "start-here.html", title="Start Here", kicker="From Cort Craven",
-               body=md(opt("pages/start-here.md").read_text(encoding="utf-8").replace("{{course_time}}", course_hours()), root=""), page_id="start",
-               next_link={"href": "modules/01/index.html", "label": "Module 1: Different Architecture"})
-    if opt("pages/accessibility.md"):
-        render("page.html", "accessibility.html", title="Accessibility Statement", kicker="About this site",
-               body=md((CONTENT / "pages/accessibility.md").read_text(encoding="utf-8"), root=""), page_id="accessibility")
-    for name, title, kicker, pid in TOOL_PAGES:
-        if opt(f"pages/{name}.md"):
-            render("page.html", f"{name}.html", title=title, kicker=kicker,
-                   body=md(opt(f"pages/{name}.md").read_text(encoding="utf-8"), root=""), page_id=pid)
-    if opt("pages/capstone.md"):
-        render("page.html", "capstone.html", title=CAPSTONE_TITLE, kicker="Capstone",
-               body=md(opt("pages/capstone.md").read_text(encoding="utf-8"), root=""), page_id="capstone",
-               next_link={"href": "final-assessment.html", "label": "Final assessment"})
-    # End-of-course assessment: two new questions per module, options shuffled like the module quizzes
-    if opt("final-assessment.yml"):
-        final = smarten(yaml.safe_load(opt("final-assessment.yml").read_text(encoding="utf-8")))
-        for q in final["questions"]:
-            assert sum(1 for o in q["options"] if o.get("correct")) == 1, q["prompt"]
-            random.Random("tn:" + q["prompt"]).shuffle(q["options"])
-        render("final.html", "final-assessment.html", a=final, page_id="final",
-               titles={m["number"]: m["title"] for p in cur["parts"] for m in p["modules"]})
-    for part in cur["parts"]:
-        p = CONTENT / f"pages/part-{part['number']}.md"
-        part["has_intro"] = p.exists()
-        if p.exists():
-            render("page.html", f"parts/part-{part['number']}.html", title=f"Part {part['number']}: {part['title']}",
-                   kicker=f"Modules {part['modules'][0]['number']}–{part['modules'][-1]['number']}",
-                   body=md(p.read_text(encoding="utf-8"), root="../"), page_id="modules")
-    gl = json.loads((CONTENT / "glossary.json").read_text(encoding="utf-8"))
-    for e in gl["entries"]:
-        e["letter"] = e["term"][0].upper()
-        e["id"] = re.sub(r"[^a-z0-9]+", "-", e["term"].lower()).strip("-")
-        for k in ("definition", "context"):
-            if e.get(k):
-                e[k + "_html"] = link_chapters(md_inline(e[k]), None, "")
-        if e.get("see"):
-            e["see_id"] = re.sub(r"[^a-z0-9]+", "-", e["see"].lower()).strip("-")
-    letters = sorted({e["term"][0].upper() for e in gl["entries"]})
-    render("glossary.html", "glossary.html", gl=gl, letters=letters, page_id="glossary",
-           intro_html=[md_inline(x) for x in gl["intro"]], note_html=md_inline(gl["note"]))
-    audit_full = None
+    # reading pages
+    for slug, title, kicker, pid in (("before-you-begin", "Before you begin", None, "about"),
+                                     ("support", "Support right now", None, "support"),
+                                     ("accessibility", "Accessibility statement", None, "accessibility")):
+        render("page.html", f"{slug}.html", title=title, kicker=kicker, page_id=pid,
+               body=md((CONTENT / f"pages/{slug}.md").read_text(encoding="utf-8")),
+               next_link=dict(href="modules/01/index.html", label="Module 1: " + modules[0]["title"]) if pid == "about" else None)
 
-    # Modules
-    live_order = [k for k, mm in modules.items()
-                  if mm.get("live") and (CONTENT / "modules" / mm["slug"] / "module.yml").exists()]
-    for n, m in modules.items():
-        mdir = CONTENT / "modules" / m["slug"]
-        base = f"modules/{m['slug']}/"
-        if not (m.get("live") and (mdir / "module.yml").exists()):
+    # the safety plan is print-only on purpose: it has no fields, so nothing private is kept in the browser
+    render("safety-plan.html", "safety-plan.html", page_id="support", plan=yaml.safe_load((CONTENT / "pages/safety-plan.yml").read_text(encoding="utf-8")))
+
+    # modules
+    live = [m for m in modules if m.get("live")]
+    for a, b in zip(live, live[1:]):
+        a["next_live"] = b
+    macros = {f"[[log:{k}]]": env.get_template("_log.html").render(k=k, log=v) for k, v in LOGS.items()}
+
+    def fill(chunk):
+        h = md(chunk)
+        for k, v in macros.items():
+            h = h.replace(f"<p>{k}</p>", v)
+        assert "[[" not in h, chunk[:80]
+        return h
+    for m in modules:
+        base, mdir = f"modules/{m['slug']}/", CONTENT / "modules" / m["slug"]
+        if not m.get("live"):
             render("stub.html", base + "index.html", m=m, page_id="modules")
             continue
-        data = smarten(yaml.safe_load((mdir / "module.yml").read_text(encoding="utf-8")))
-        # An unquoted list item containing ": " parses as a one-key mapping; rejoin it into the sentence it was.
-        def as_text(item, where):
-            if isinstance(item, dict) and len(item) == 1:
-                (k, v), = item.items()
-                return f"{k}: {v}"
-            if not isinstance(item, str):
-                raise SystemExit(f"module {m['slug']}: an item in {where} isn't plain text: {item}")
-            return item
-        for key in ("objectives", "takeaways"):
-            data[key] = [as_text(x, key) for x in data[key]]
-        for sect in ("reflection", "case_return"):
-            if data.get(sect):
-                data[sect]["questions"] = [as_text(x, sect) for x in data[sect]["questions"]]
-        # A comma in an unquoted {text: ...} flow mapping splits the answer into extra keys; stop instead of truncating it.
-        for q in data["quiz"]["questions"] + [les["check"] for les in data["lessons"] if les.get("check")] + data["practice"]["scenarios"]:
-            for o in q["options"]:
-                extra = set(o) - {"text", "correct", "feedback", "best"}
-                if extra:
-                    raise SystemExit(f"module {m['slug']}: an answer was cut at a comma; quote it in module.yml: {o['text']}")
-        # Stable shuffle so the right answer doesn't sit in a predictable position.
-        groups = [q for q in data["quiz"]["questions"]] + [les["check"] for les in data["lessons"] if les.get("check")]
-        groups += [{"prompt": s["setup"], "options": s["options"]} for s in data["practice"]["scenarios"]]
-        for q in groups:
-            random.Random("ba:" + q["prompt"]).shuffle(q["options"])
-        steps = [{"slug": "index", "title": "Overview", "kind": "overview"}]
-        for i, les in enumerate(data["lessons"], 1):
+        d = yaml.safe_load((mdir / "module.yml").read_text(encoding="utf-8"))
+        steps = [dict(slug="index", title="Overview", kind="overview")]
+        for i, les in enumerate(d["lessons"], 1):
             text = (mdir / f"{les['slug']}.md").read_text(encoding="utf-8")
-            les["minutes"] = reading_range(text)
-            les["screens"] = []
-            for k, chunk in enumerate(split_screens(text), 1):
-                heads = re.findall(r"(?m)^#{2,3} (.+)$", chunk)
-                les["screens"].append({
-                    "n": k,
-                    "title": md_inline(heads[0]) if heads else les["title"],
-                    "minutes": reading_minutes(chunk),
-                    "html": md(chunk, chapter=n, root="../../"),
-                })
-            les["n"] = i
-            steps.append({"slug": les["slug"], "title": les["title"], "kind": "lesson", "n": i})
-        if data.get("audit"):
-            steps.append({"slug": "audit", "title": data["audit"].get("step_title", "Practice audit"), "kind": "audit"})
-        steps += [{"slug": "practice", "title": "Practice scenarios", "kind": "practice"},
-                  {"slug": "check", "title": "Knowledge check", "kind": "check"},
-                  {"slug": "wrap-up", "title": "Reflect and wrap up", "kind": "wrap"}]
+            les.update(n=i, minutes=reading(text), screens=[])
+            for k, chunk in enumerate([text] if les.get("one_screen") else screens.split_screens(text), 1):
+                h = re.findall(r"(?m)^#{2,3} (.+)$", chunk)
+                les["screens"].append(dict(n=k, title=inline(h[0]) if h else les["title"], minutes=max(1, round(len(chunk.split()) / 150)),
+                                           html=fill(chunk)))
+            steps.append(dict(slug=les["slug"], title=les["title"], kind="lesson", n=i))
+        steps += [dict(slug="practice", title=d["practice"]["title"], kind="practice"),
+                  dict(slug="wrap-up", title="Reflect and wrap up", kind="wrap")]
         for i, s in enumerate(steps):
-            s["prev"] = steps[i - 1] if i else None
-            s["next"] = steps[i + 1] if i + 1 < len(steps) else None
-        # the wrap-up leads on to the next live module, or to the progress page after the last one
-        later = [k for k in live_order if k > n]
-        if later:
-            nm = modules[later[0]]
-            steps[-1]["next"] = {"slug": f"../{nm['slug']}/index", "title": f"Module {nm['number']}: {nm['title']}"}
-        else:
-            steps[-1]["next"] = ({"slug": "../../capstone", "title": CAPSTONE_TITLE} if (CONTENT / "pages/capstone.md").exists()
-                                 else {"slug": "../../progress", "title": "See your progress"})
-        refs = (mdir / "references.md").read_text(encoding="utf-8") if (mdir / "references.md").exists() else ""
-        for entry in [x.strip() for x in refs.split("\n\n") if x.strip()]:
-            doi = re.search(r"doi\.org/(\S+)", entry)
-            key = doi.group(1).lower().rstrip(".") if doi else re.sub(r"\s+", " ", re.sub(r"[*_]", "", entry)).lower().rstrip(".")
-            ALL_REFS.setdefault(key, {"text": entry, "modules": []})
-            if n not in ALL_REFS[key]["modules"]:
-                ALL_REFS[key]["modules"].append(n)
-        if data.get("updated"):
-            d = datetime.date.fromisoformat(str(data["updated"]))
-            data["updated_text"] = f"{d.strftime('%B')} {d.day}, {d.year}"
-        ctx = dict(m=m, data=data, steps=steps, page_id="modules", mkey=m["slug"])
-        render("module_index.html", base + "index.html", step=steps[0], **ctx)
-        for les, s in zip(data["lessons"], steps[1:]):
+            s.update(prev=steps[i - 1] if i else None, next=steps[i + 1] if i + 1 < len(steps) else None)
+        for g in d["practice"].get("groups", []):
+            labels = g.get("options") or d["practice"].get("options") or ["Sounds like me", "Sounds like someone I love", "Neither", "Not sure"]
+            # the first two choices go on My map; with combine, everything except "Not sure" does
+            g["opts"] = [dict(v=v, label=l, head=(g["combine"] if g.get("combine") and i < 3 else l if not g.get("combine") and i < 2 else ""))
+                         for i, (v, l) in enumerate(zip(("yes", "some", "no", "unsure"), labels))]
+        up = d["updated"]
+        ctx = dict(m=m, data=d, steps=steps, page_id="modules", mkey=m["slug"])
+        render("module_index.html", base + "index.html", step=steps[0], updated=up, updated_text=f"{up:%B} {up.day}, {up.year}", **ctx)
+        for les, s in zip(d["lessons"], steps[1:]):
             render("lesson.html", base + f"{les['slug']}.html", step=s, les=les, **ctx)
-        sp = {s["slug"]: s for s in steps}
-        if "audit" in sp:
-            au = data["audit"]
-            variants = [{"key": "office", "label": "Physical office", "aid": f"m{m['number']}",
-                         "domains": au["domains"], "full_href": "../../practice-audit.html"}]
-            if au.get("telehealth"):
-                import copy
-                th = au["telehealth"]
-                tdoms = copy.deepcopy(au["domains"])
-                tdoms[th["domain"] - 1] = {"title": th["title"], "items": th["items"]}
-                for ch in th.get("item_changes") or []:
-                    tdoms[ch["domain"] - 1]["items"][ch["item"] - 1] = ch["text"]
-                variants.append({"key": "tele", "label": "Telehealth only", "aid": f"m{m['number']}-tele",
-                                 "domains": tdoms, "full_href": "../../practice-audit-telehealth.html"})
-            render("audit_step.html", base + "audit.html", step=sp["audit"], full=audit_full, variants=variants, **ctx)
-        render("practice.html", base + "practice.html", step=sp["practice"], **ctx)
-        render("check.html", base + "check.html", step=sp["check"], **ctx)
-        render("wrapup.html", base + "wrap-up.html", step=sp["wrap-up"],
-               refs_html=link_urls(md(refs)), closing_html=link_chapters(markdown.markdown(data["closing"]), n, "../../"), **ctx)
-        m["steps"] = [f"{m['slug']}/{s['slug']}" for s in steps if s["kind"] != "overview"]
-        m["step_titles"] = {f"{m['slug']}/{s['slug']}": (f"Lesson {n}.{s['n']}: {s['title']}" if s["kind"] == "lesson" else s["title"])
-                            for s in steps if s["kind"] != "overview"}
-    render_references()
-    render("progress.html", "progress.html", page_id="progress",
-           live_modules=[m for m in modules.values() if m.get("steps")])
-    # step keys for home-page progress bars
-    write("assets/js/curriculum.js", "window.BA_STEPS=" + json.dumps(
-        {m["slug"]: m.get("steps", []) for m in modules.values() if m.get("steps")}) + ";"
-          + "window.BA_TITLES=" + json.dumps(
-        {k: smart(v) for m in modules.values() for k, v in m.get("step_titles", {}).items()}, ensure_ascii=False) + ";"
-          + "window.BA_MODS=" + json.dumps(
-        {m["slug"]: m["title"] for m in modules.values() if m.get("steps")}, ensure_ascii=False) + ";")
-    # narration: what needs audio, and which audio exists
-    write("narration-needed.json", json.dumps(NARRATION, ensure_ascii=False, indent=0))
-    have = sorted(p.stem for p in (ROOT / "assets" / "audio").glob("*.mp3"))
-    write("assets/js/audio-index.js", "window.BA_AUDIO=" + json.dumps(have) + ";")
-    # Search engines: sitemap and robots.txt
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{u}</loc></url>\n" for u in SITEMAP) + "</urlset>\n")
-    if HIDE_FROM_SEARCH:
-        write("robots.txt", "User-agent: *\nAllow: /\n")
-    else:
-        write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
-
-    # Site search (search.html reads the index built from the finished pages) and the 404 page
+        render("practice.html", base + "practice.html", step=steps[-2], **ctx)
+        render("wrapup.html", base + "wrap-up.html", step=steps[-1], closing_html=md(d["closing"]), **ctx)
+        m["steps"] = [f"{m['slug']}/{s['slug']}" for s in steps[1:]]
+        m["titles"] = {f"{m['slug']}/{s['slug']}": (f"Lesson {m['number']}.{s['n']}: " if s["kind"] == "lesson" else "") + s["title"] for s in steps[1:]}
+    live = [m for m in modules if m.get("live")]
+    render("home.html", "index.html", page_id="home")
+    render("mymap.html", "my-map.html", page_id="map")
+    render("progress.html", "progress.html", page_id="progress", live_modules=live)
     render("search.html", "search.html", page_id="search")
     render("404.html", "404.html", page_id="404", root="/")
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("search_index", ROOT / "tools/search_index.py")
-    si = importlib.util.module_from_spec(spec); spec.loader.exec_module(si)
-    n_entries, size = si.build(OUT, {m["number"]: m["title"] for p in cur["parts"] for m in p["modules"]})
-    print(f"Search index: {n_entries} entries, {size // 1024} KB")
-    covered = sum(1 for k in NARRATION if k in set(have))
-    print(f"Narration: {covered} of {len(NARRATION)} blocks have audio")
-    print(f"Built {sum(1 for _ in OUT.rglob('*.html'))} pages into {OUT}")
+
+    def write(rel, t):
+        (OUT / rel).write_text(t, encoding="utf-8")
+    write("assets/js/curriculum.js", "window.BA_STEPS=" + json.dumps({m["slug"]: m["steps"] for m in live}) + ";\nwindow.BA_TITLES="
+          + json.dumps({k: v for m in live for k, v in m["titles"].items()}, ensure_ascii=False) + ";\nwindow.BA_MODS="
+          + json.dumps({m["slug"]: m["title"] for m in live}, ensure_ascii=False) + ";\nwindow.TN_LOGS="
+          + json.dumps([[k, v["title"], v["where"]] for k, v in LOGS.items()], ensure_ascii=False) + ";")
+    audio = ROOT / "assets/audio"
+    have = sorted(p.stem for p in audio.glob("*.mp3")) if audio.exists() else []
+    write("assets/js/audio-index.js", "window.BA_AUDIO=" + json.dumps(have) + ";")
+    (OUT / "narration-needed.json").write_text(json.dumps(NARRATION, ensure_ascii=False), encoding="utf-8")
+    write("robots.txt", "User-agent: *\nAllow: /\n")
+    n = search_index.build(OUT, {m["number"]: m["title"] for m in modules})
+    print(f"Built {sum(1 for _ in OUT.rglob('*.html'))} pages; {n} search entries")
 
 
 if __name__ == "__main__":
     build()
     if "--serve" in sys.argv:
-        import functools
-        import http.server
-        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(OUT))
+        import functools, http.server
         print("Serving at http://localhost:8000")
-        http.server.ThreadingHTTPServer(("", 8000), handler).serve_forever()
+        http.server.ThreadingHTTPServer(("", 8000), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(OUT))).serve_forever()

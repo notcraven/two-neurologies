@@ -44,13 +44,13 @@
   </nav>
 
   <div class="lesson-end" data-lesson-end>
-    {% if les.check %}
-    <section class="qcheck card" aria-labelledby="qc-h">
-      <h2 id="qc-h">Check your understanding</h2>
-      {% set q = les.check %}{% set qid = 'qc' %}
-      {% include "_question.html" %}
+    <section class="qcheck card" aria-labelledby="pn-h">
+      <h2 id="pn-h">Pause and notice</h2>
+      <label class="pause-q" for="pause">{{ les.pause }}</label>
+      <textarea id="pause" rows="4" data-autosave="tn-notes-{{ mkey }}" data-field="pause{{ les.n }}" aria-describedby="pause-help"></textarea>
+      <p class="muted" id="pause-help">Optional. It saves in this browser as you type.</p>
+      <p class="rq-status" aria-live="polite" data-autosave-status></p>
     </section>
-    {% endif %}
 
     <div class="complete-row">
       <button class="btn btn-primary" type="button" data-complete="{{ mkey }}/{{ les.slug }}">Mark lesson complete</button>

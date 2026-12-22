@@ -1,0 +1,61 @@
+time: About 30 to 45 minutes
+updated: 2026-12-22
+goals:
+  - Tell the difference between a relationship that’s hard and one that may not be possible.
+  - Recognize when neurological difference is being used as cover for harm.
+  - Know what kinds of help are available, and what they can do.
+lessons:
+  - slug: lesson-1
+    title: Hard or impossible
+    summary: Telling the two apart, and when difference becomes cover for harm.
+    pause: Does your relationship feel hard, or impossible? What makes you say that?
+  - slug: lesson-2
+    title: Harm, help, and endings
+    summary: Long-term harm on both sides, kinds of help, and when it ends.
+    pause: What kind of help would be most useful to you right now?
+  - slug: lesson-3
+    title: When nobody is to blame
+    summary: The inside and outside experience, U. and X., and the relationship that almost worked.
+    pause: What would it mean to understand an ending without blaming either of you?
+  - slug: lesson-4
+    title: Honest next steps
+    summary: What each of you can try, and tools for both.
+    pause: What’s one honest question you’d like to ask about your relationship?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Hard or impossible
+      items:
+        - Has tried everything and still feels stuck
+        - Has felt invisible in a relationship for a long time
+        - Has felt broken in a relationship for a long time
+        - Still feels hopeful about the relationship
+    - title: Harm
+      items:
+        - Has had harmful behavior excused as autism
+        - Has had a refusal to try framed as being tired
+        - Has felt frightened or controlled by a partner
+        - Isn’t sure whether what’s happening counts as harm
+    - title: Endings
+      items:
+        - Has had a breakup hit every part of life at once
+        - Grieves in waves, or long after
+        - Has co-parented after a separation
+        - Has lost a community along with a partner
+takeaways:
+  - Most neurological mismatch is hard, and workable.
+  - Neurology can explain difficulty. It doesn’t excuse harm, on either side.
+  - Some relationships end even when both people understand and try.
+  - An ending can be understood without making either person the broken one.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What in your relationship is hard but workable?
+    - Is anything in your relationship harmful? To whom?
+    - What support do you need, whatever happens next?
+talk:
+  question: What’s working between us, and what still feels impossible?
+  note: This one can be heavy. Consider a time limit, a written format, or having it with a therapist present. You don’t have to have it at all.
+closing: |
+  Next, [Module 17](../17/index.html) ends the course with what good looks like.

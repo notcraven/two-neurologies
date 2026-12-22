@@ -1,0 +1,61 @@
+time: About 30 to 45 minutes
+updated: 2026-12-22
+goals:
+  - Explain what “allistic” means and why naming it matters.
+  - Spot the accommodation frame in your relationship.
+  - Describe one of your own habits as a trait of your neurology.
+lessons:
+  - slug: lesson-1
+    title: Naming the unmarked
+    summary: Where the word allistic came from, and how a default hides.
+    pause: How did you react when you first saw the word allistic? Curious, annoyed, relieved, something else?
+  - slug: lesson-2
+    title: How the default works
+    summary: The processes treated as “normal,” the double empathy problem, and whose norms they were.
+    pause: Which of the allistic processes in this lesson runs automatically for you, and which takes deliberate work?
+  - slug: lesson-3
+    title: Living inside the default
+    summary: The autistic experience of constant translation, and the allistic experience of being named.
+    pause: What’s one thing about the other person you’ve stopped asking about? What would you ask if it felt safe?
+  - slug: lesson-4
+    title: The accommodation frame
+    summary: How the frame shapes both partners, and what naming both neurologies looks like.
+    pause: Who in your life has called one of you patient, or difficult? Which way did the compliment point?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Running on automatic
+      items:
+        - Guessing what someone feels happens instantly, without trying
+        - Working out what someone feels takes deliberate observation
+        - Tone of voice is the most important part of a message
+        - The words themselves are the most important part of a message
+    - title: Translation
+      items:
+        - Social situations involve a lot of background translating
+        - There’s a version for the outside world and a version for home
+        - Being at home with a partner is where performing finally stops
+        - It’s hard to tell what the other person’s silence or flat voice means
+    - title: The accommodation frame
+      items:
+        - Feeling like the one in the relationship who needs managing
+        - Feeling like the one in the relationship who does all the adjusting
+        - Hearing “you’re so patient” from family or friends
+        - Stopping asking questions because asking felt like failing
+takeaways:
+  - Allistic is a neurology too, with its own traits, strengths, and blind spots.
+  - Misunderstanding between autistic and allistic people runs both ways.
+  - The accommodation frame makes one partner the burden and the other the carrier. It hurts both.
+  - Naming both neurologies is how you get out of it.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - What’s one of your own habits that you’ve always assumed was just “how people are”?
+    - Where does the accommodation frame show up in how you talk about your relationship?
+    - What did you recognize in M. and J.?
+talk:
+  question: What do you assume when I go quiet, and what’s usually going on for me when I do?
+  note: Each of you answers both halves. Write it down first if that’s easier, then swap.
+closing: |
+  Next, [Module 3](../03/index.html) goes back through the history of autism as a diagnosis: where the ideas you both carry came from, and why some of them still hurt.

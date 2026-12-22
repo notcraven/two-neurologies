@@ -1,0 +1,61 @@
+time: About 30 to 45 minutes
+updated: 2026-12-22
+goals:
+  - Describe autism as a different neurological architecture, in your own words.
+  - Recognize allistic neurology as a specific architecture too.
+  - Explain the double empathy problem, and spot one place it shows up between you.
+lessons:
+  - slug: lesson-1
+    title: A different architecture
+    summary: The version of autism most people carry, and what the senses and body signals actually do.
+    pause: What picture of autism did you carry before you knew an autistic person well, or before you knew you were autistic? Where did it come from?
+  - slug: lesson-2
+    title: Attention, patterns, and the double empathy problem
+    summary: Deep focus, strong pattern-finding, and why misreading runs both ways.
+    pause: Think of something that takes one of you hours and the other minutes, or the other way around. What does that look like in your home?
+  - slug: lesson-3
+    title: From the inside and from the outside
+    summary: What each architecture is like to live in, and what happens when they read each other.
+    pause: What does silence usually mean when you go quiet? What do you usually assume when the other person does?
+  - slug: lesson-4
+    title: From correction to translation
+    summary: Why the deficit idea sticks, what it costs, and who the research missed.
+    pause: Is there something one of you has spent years trying to “fix” that might be a translation problem instead?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Senses and body
+      items:
+        - Background noise, light, or smell stays in the foreground all day
+        - A full day around people leaves a kind of tired that sleep doesn’t fix
+        - Hunger, thirst, or illness gets noticed late
+        - Feelings arrive suddenly, without much warning
+    - title: Attention
+      items:
+        - Hours of deep focus on one thing feel natural
+        - Being interrupted mid-task feels like a jolt
+        - Starting a small chore is harder than doing a big project
+        - Attention moves easily between several things at once
+    - title: Reading each other
+      items:
+        - Silence gets read as withdrawal or anger
+        - A still face gets read as not caring
+        - Direct words get read as rude
+        - Tone of voice carries most of the meaning
+takeaways:
+  - Autism is a different neurological architecture, with its own strengths and costs.
+  - Allistic neurology is a specific architecture too. It just doesn’t feel like one from inside.
+  - Misreading runs both ways. That’s the double empathy problem.
+  - The work between you is translation, and translation can be done.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - Which part of this module felt most familiar?
+    - Is there something about the other person you’ve been reading through your own framework?
+    - What would change if you both treated a recurring conflict as a translation problem?
+talk:
+  question: What’s one thing about how your brain works that you’ve never had words for until now?
+  note: Take turns. The listener’s only job is to ask one follow-up question, not to explain or fix.
+closing: |
+  Next, [Module 2](../02/index.html) looks at the allistic default: the norm that most of psychology, school, and relationship advice was built on, and what it does between you.
