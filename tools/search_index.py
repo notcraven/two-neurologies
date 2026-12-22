@@ -18,7 +18,7 @@ def first(rx, s, default=""):
 def build(site: Path, titles):
     out = []
     pages = sorted(site.glob("modules/*/*.html"))+ \
-        [site / f"{n}.html" for n in ("before-you-begin", "support", "safety-plan", "accessibility")]
+        [site / f"{n}.html" for n in ("before-you-begin", "support", "accessibility")]
     for p in pages:
         t = p.read_text(encoding="utf-8")
         if 'class="card soon"' in t:

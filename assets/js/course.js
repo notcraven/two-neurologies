@@ -33,9 +33,6 @@
     });
   });
 
-  /* print button (safety plan) */
-  $$("[data-print]").forEach((b) => { b.hidden = false; b.addEventListener("click", () => window.print()); });
-
   /* notebooks inside lessons (see LOGS in build.py) */
   const logLine = (x) => Object.keys(x).sort().map((f) => x[f]).filter(Boolean).join(". ");
   $$("[data-log]").forEach((box) => {

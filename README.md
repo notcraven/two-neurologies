@@ -19,7 +19,7 @@ Deploys and narration run by hand from the Actions tab until launch. See `PROJEC
 | `content/curriculum.yml` | Parts and module titles; `live: true` turns a module on |
 | `content/modules/NN/lesson-N.md` | Lesson text |
 | `content/modules/NN/module.yml` | Goals, pause questions, Notice items, takeaways, reflection, Talk about it |
-| `content/pages/` | Before you begin, support, accessibility, safety plan |
+| `content/pages/` | Before you begin, support, accessibility |
 
 Never rename the `tn-` storage keys or reword a Notice item on a live module: people's saved answers depend on them.
 
