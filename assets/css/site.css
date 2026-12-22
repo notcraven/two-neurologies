@@ -1042,35 +1042,6 @@ html[data-rs-quiet=on] h1{text-shadow:none!important}
 .prose .support-box a.btn:not(.xref){color:#141414}
 html[data-rs-focus=on] .prose.has-focus .screen>.support-box:not(.is-focus){filter:none}   /* never dimmed */
 
-/* Printable safety plan: always black on white, on screen and on paper */
-.plan{margin-top:36px;color:#141414}
-.plan-page{background:#fff;border:3px solid var(--edge);border-radius:var(--r);padding:clamp(18px,4vw,36px);margin-bottom:28px}
-.plan h2,.plan h3{color:#141414;font-family:var(--sans);font-style:normal;letter-spacing:0;text-shadow:none;text-transform:none;transform:none}
-.plan h2{font-size:calc(26px * var(--ts));margin:0 0 .5em}
-.plan h3{font-size:calc(18px * var(--ts));margin:0 0 .2em}
-.plan p{margin:0;font-size:calc(15px * var(--ts))}
-.plan-part{margin-bottom:22px}
-.plan-line{height:32px;border-bottom:1.5px solid #555}
-.plan-rows{list-style:none;margin:0;padding:0}
-.plan-rows li{display:flex;align-items:flex-end;gap:10px;min-height:34px;margin:0;font-size:calc(15px * var(--ts))}
-.plan-rows li span{max-width:70%}
-.plan-rows li::after{content:"";flex:1;border-bottom:1.5px solid #555;margin-bottom:4px}
-.plan-person{margin-bottom:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 18px}
-.plan-print{margin:.6em 0 0;padding-left:1.2em;font-weight:700;font-size:calc(15px * var(--ts))}
-@media print{
-  .no-print,.plan~*{display:none!important}
-  @page{margin:14mm}
-  main:has(.plan){padding:0!important;margin:0!important;max-width:none!important}
-  .plan{margin:0}
-  .plan-page{border:0;padding:0;margin:0;break-after:page}
-  .plan-page:last-child{break-after:auto}
-  .plan-part{break-inside:avoid;margin-bottom:9px}
-  .plan h2{font-size:19px}.plan h3{font-size:14px}
-  .plan p,.plan-rows li,.plan-print{font-size:12px}
-  .plan-rows li{min-height:26px}.plan-line{height:26px}.plan-page:last-child .plan-rows li{min-height:38px}.plan-person{margin-bottom:5px;grid-template-columns:1fr 1fr}
-  .plan-print{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:2px 18px}
-}
-
 /* Links on the teal band need dark text */
 .glossary-band p a:not(.btn){color:#141414}
 

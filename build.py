@@ -33,7 +33,6 @@ LISTEN = {"lesson.html": "[data-screen]", "entry.html": "[data-screen]",
           "module_index.html": "[data-listen-read]", "page.html": "[data-listen-read]"}
 DESCRIPTIONS = {
     "index.html": "A self-paced course for autistic and allistic partners on the friction between two neurologies, with short lessons, private notes, and tools you can use together.",
-    "safety-plan.html": "A blank safety plan to print and fill in by hand.",
     "support.html": "Crisis lines and relationship-safety resources you can text, call, or chat with.",
 }
 
@@ -106,8 +105,6 @@ def build():
                body=md((CONTENT / f"pages/{slug}.md").read_text(encoding="utf-8")),
                next_link=dict(href="modules/01/index.html", label="Module 1: " + modules[0]["title"]) if pid == "about" else None)
 
-    # the safety plan is print-only on purpose: it has no fields, so nothing private is kept in the browser
-    render("safety-plan.html", "safety-plan.html", page_id="support", plan=yaml.safe_load((CONTENT / "pages/safety-plan.yml").read_text(encoding="utf-8")))
 
     # modules
     live = [m for m in modules if m.get("live")]

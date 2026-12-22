@@ -32,6 +32,3 @@ You don’t need to name the emotion to ask for help.
 
 The numbers above are for the U.S. [Find A Helpline](https://findahelpline.com/) lists crisis lines in other countries.
 
-## For a calmer day
-
-You can print a blank [safety plan](safety-plan.html) and fill it in by hand. It lists your warning signs, what helps, and who to contact, so you don’t have to work that out in the middle of a crisis.
