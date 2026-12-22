@@ -31,10 +31,10 @@ parts:
     title: Daily Life Together
     blurb: Routine, sensory space, conflict, and the different scales you each use for how bad something is.
     modules:
-      - {number: 11, title: Routine and Rupture, subtitle: "Why routine matters, and what to do when plans change", live: false}
-      - {number: 12, title: Sensory Life Together, subtitle: "Shared space, touch, and intimacy", live: false}
-      - {number: 13, title: Conflict Without a Common Script, subtitle: "Shutdown, meltdown, flooding, and repair that looks different", live: false}
-      - {number: 14, title: The Calibration Problem, subtitle: "Different scales for distress and urgency", live: false}
+      - {number: 11, title: Routine and Rupture, subtitle: "Why routine matters, and what to do when plans change", live: true}
+      - {number: 12, title: Sensory Life Together, subtitle: "Shared space, touch, and intimacy", live: true}
+      - {number: 13, title: Conflict Without a Common Script, subtitle: "Shutdown, meltdown, flooding, and repair that looks different", live: true}
+      - {number: 14, title: The Calibration Problem, subtitle: "Different scales for distress and urgency", live: true}
   - number: 5
     title: Building It Together
     blurb: Making the unspoken explicit, knowing when it isn't working, and what a relationship across this difference looks like when it does.

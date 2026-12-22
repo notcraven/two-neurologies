@@ -1,0 +1,61 @@
+time: About 30 to 45 minutes
+updated: 2026-12-22
+goals:
+  - Explain what routine does for many autistic people.
+  - Recognize spontaneity and transitions as places where your needs differ.
+  - Plan for disruption together.
+lessons:
+  - slug: lesson-1
+    title: What routine does
+    summary: Routine as structure, preference or need, transitions, and executive function.
+    pause: Which routine in your home matters most, and to whom?
+  - slug: lesson-2
+    title: Spontaneity and ritual
+    summary: Surprise as stress or intimacy, shared rituals, and when routine breaks.
+    pause: What shared ritual do the two of you have, or want?
+  - slug: lesson-3
+    title: Plans and surprises
+    summary: The inside and outside experience, and B. and F.
+    pause: When was the last time a change of plans became an argument?
+  - slug: lesson-4
+    title: Planning for change
+    summary: What each of you can try, and tools for both.
+    pause: What could your backup plan for a broken routine look like?
+practice:
+  title: What sounds like you, or someone you love?
+  intro: These come from the lessons. For each one, choose whether it sounds like you, like someone you love, neither, or you’re not sure. There’s no score, and you can change any answer later.
+  groups:
+    - title: Routine
+      items:
+        - Has a routine that makes the rest of the day possible
+        - Feels off balance for hours after a change of plans
+        - Relies on routine to remember things
+        - Has been called rigid or controlling
+    - title: Surprise
+      items:
+        - Finds even good surprises stressful
+        - Shows love through spontaneous plans
+        - Needs a heads-up before leaving or switching tasks
+        - Gets restless when every day is the same
+    - title: Together
+      items:
+        - Has a shared ritual they love
+        - Has had the same argument about plans more than once
+        - Feels like the one who always adjusts
+        - Has had routines disrupted by illness or appointments
+takeaways:
+  - For many autistic people, routine lowers the load of daily life.
+  - Surprise and transitions carry a real cost, even when they’re good.
+  - Spontaneity can fit inside a plan.
+  - Shared rituals and a backup plan help both of you.
+reflection:
+  intro: Answer all of these, one of them, or none. Notes stay in this browser.
+  questions:
+    - Which of your routines matter most, and why?
+    - How do you each feel about surprises?
+    - What would help next time plans fall through?
+talk:
+  question: Which routines are essential for each of us, and which can bend?
+  note: Each of you makes a short list. Compare, and mark any that overlap.
+closing: |
+  Next, [Module 12](../12/index.html) turns to sensory life: shared space, touch, and intimacy.

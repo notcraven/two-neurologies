@@ -41,6 +41,10 @@ The manuscript (Introduction and Chapters 1 to 4) and the book bible are in the 
 | 8 | First Language | Built from the book bible; needs Cort's review |
 | 9 | How Attachment Forms | Built from the book bible; needs Cort's review |
 | 10 | The Necessary Room | Built from the book bible; needs Cort's review |
-| 11 to 17 | Chapters 11 to 17 | Book bible only |
+| 11 | Routine and Rupture | Built from the book bible; needs Cort's review |
+| 12 | Sensory Life Together | Built from the book bible; needs Cort's review |
+| 13 | Conflict Without a Common Script | Built from the book bible; needs Cort's review |
+| 14 | The Calibration Problem | Built from the book bible; needs Cort's review |
+| 15 to 17 | Chapters 15 to 17 | Book bible only |
 
-Modules 5 to 10 were drafted from the bible's chapter notes before the chapters existed. Their composite couples (A. and S., L. and P., R. and N., E. and T., C. and H., G. and W.) were invented for the course and need Cort's approval. When Cort writes those chapters, revise the modules to match.
+Modules 5 to 14 were drafted from the bible's chapter notes before the chapters existed. Their composite couples (A. and S., L. and P., R. and N., E. and T., C. and H., G. and W., B. and F., I. and O., V. and Y., Q. and Z.) were invented for the course and need Cort's approval. When Cort writes those chapters, revise the modules to match.

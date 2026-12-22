@@ -46,6 +46,9 @@ LOGS = {
     "signals": dict(title="Our signals", add="Add this signal", where="modules/10/lesson-4.html",
                     intro="Save a signal you've agreed on, or one you'd like to suggest. Only the first box is needed.",
                     fields=[("a", "The signal", "a word, a text, an object on the table"), ("b", "What it means", ""), ("c", "What I'd like the other person to do", "")]),
+    "conflict": dict(title="Our conflict plan", add="Add to the plan", where="modules/13/lesson-4.html",
+                      intro="Each of you can add your own part. Only the first box is needed.",
+                      fields=[("a", "When I start to get overloaded, I notice", "my words slow down"), ("b", "What I need when that happens", "a pause, and to write my side"), ("c", "How I'll come back to it", "within a day, in our shared note")]),
 }
 
 
